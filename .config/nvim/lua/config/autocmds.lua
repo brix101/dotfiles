@@ -100,37 +100,35 @@ vim.api.nvim_create_autocmd("CursorMovedI", {
   end,
 })
 
--- lsp progress notifications to ui2
--- vim.api.nvim_create_autocmd("LspProgress", {
---   callback = function(args)
---     local client_id = args.data.client_id
---     local client = vim.lsp.get_client_by_id(client_id)
---     if not client then
---       return
---     end
---
---     local value = args.data.params.value
---     local msg_id = ("progress-lsp-%s"):format(client_id)
---     local title = ("[%s] %s"):format(client.name or client_id, value.title)
---     local msg = value.message or "finished"
---
---     if value.kind == "end" then
---       vim.api.nvim_echo({ { msg } }, false, {
---         id = msg_id,
---         kind = "progress",
---         source = "vim.lsp",
---         title = title,
---         status = "success",
---       })
---     else -- "begin" or "report"
---       vim.api.nvim_echo({ { msg } }, false, {
---         id = msg_id,
---         kind = "progress",
---         source = "vim.lsp",
---         title = title,
---         status = "running",
---         percent = value.percentage,
---       })
---     end
---   end,
--- })
+-- lsp progress via ui2 progress messages
+local lsp_progress_titles = {} ---@type table<string, string>
+
+vim.api.nvim_create_autocmd("LspProgress", {
+  group = vim.api.nvim_create_augroup("LspProgressEcho", { clear = true }),
+  callback = function(ev)
+    local client = vim.lsp.get_client_by_id(ev.data.client_id)
+    local value = ev.data.params.value
+    if not client or type(value) ~= "table" then
+      return
+    end
+
+    local key = ("%s:%s"):format(client.id, ev.data.params.token)
+    if value.kind == "begin" then
+      lsp_progress_titles[key] = value.title
+    end
+    local done = value.kind == "end"
+    local title = ("[%s] %s"):format(client.name, lsp_progress_titles[key] or "")
+    if done then
+      lsp_progress_titles[key] = nil
+    end
+
+    vim.api.nvim_echo({ { value.message or (done and "done" or "") } }, false, {
+      id = "lsp-progress-" .. key,
+      kind = "progress",
+      source = "vim.lsp",
+      title = title,
+      status = done and "success" or "running",
+      percent = value.percentage,
+    })
+  end,
+})
