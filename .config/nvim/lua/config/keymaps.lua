@@ -57,7 +57,7 @@ local open_float = function()
   vim.diagnostic.open_float({ border = "rounded" })
 end
 
-set("n", "gl", open_link, { desc = "Open Link" })
+set("n", "gx", open_link, { desc = "Open Link" })
 
 set("n", "<leader>d", open_float, { desc = "Line Diagnostics" })
 set("n", "<leader>cd", copy_line_diagnostics_to_clipboard, { desc = "Copy Line Diagnostics" })
