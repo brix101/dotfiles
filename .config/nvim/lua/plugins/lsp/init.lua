@@ -8,7 +8,7 @@ return {
     dependencies = {
       "mason.nvim",
       { "mason-org/mason-lspconfig.nvim", config = function() end },
-      -- { "j-hui/fidget.nvim", opts = {} },
+      { "j-hui/fidget.nvim", opts = {} },
       "saghen/blink.cmp",
     },
     opts_extend = { "servers.*.keys" },
@@ -227,7 +227,7 @@ return {
   {
     "mason-org/mason.nvim",
     cmd = "Mason",
-    -- keys = { { "<leader>cm", "<cmd>Mason<cr>", desc = "Mason" } },
+    keys = { { "<leader>cm", "<cmd>Mason<cr>", desc = "Mason" } },
     build = ":MasonUpdate",
     opts_extend = { "ensure_installed" },
     opts = {

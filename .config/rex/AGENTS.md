@@ -3,7 +3,7 @@
 Lua 5.1 config for the Rex multiplexer.
 Lives in `~/.dotfiles/.config/rex/` and is symlinked into `~/.config/rex/`
 (`init.lua`, `brix/`, `themes/`, `.luarc.json`, `AGENTS.md`; one symlink each, like the
-Herdr and Ghostty configs). `init.lua` only bootstraps; everything lives in `brix/`.
+Ghostty config). `init.lua` only bootstraps; everything lives in `brix/`.
 
 ## STRUCTURE
 
@@ -41,7 +41,7 @@ does: `ln -s ../../.dotfiles/.config/rex/<name> ~/.config/rex/<name>`.
   `brix/keymaps.lua`, and `require("brix")` loads `brix/init.lua`.
 - Custom actions are defined in their own file; `keymaps.lua` binds them by name.
   Require them before `keymaps.lua`.
-- Prefix is `ctrl+;>` (`local P` in `keymaps.lua`), the same prefix Herdr used.
+- Prefix is `ctrl+;>` (`local P` in `keymaps.lua`).
 - Keys are written unshifted as a US key cap reads: `(` is `shift+9`, `?` is `shift+/`.
 - A key either runs an action or starts a sequence, never both. Keep
   `ctrl+;>ctrl+;` sending a literal ctrl+; to the terminal.
