@@ -1,7 +1,7 @@
 -- Vim-aware navigation on ctrl+h/j/k/l
 
 -- Neovim side: smart-splits.nvim with smart-splits-backend-rex
--- (home/.config/nvim/lua/plugins/smart-splits.lua). When Neovim is in the
+-- (.config/nvim/lua/plugins/smart-splits.lua). When Neovim is in the
 -- foreground the key falls through to it; at its edge window, the backend asks
 -- Rex to focus the neighbouring pane. In other panes Rex moves focus, and at
 -- the outer edge the key falls through so shell ctrl+l (clear) still works.
