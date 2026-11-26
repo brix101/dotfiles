@@ -112,5 +112,4 @@ This machine is used for healthcare work with PHI.
 - `~/.local/bin` is a Stow link to `.local/bin`, so tools installed there (claude,
   uv, postman, cursor-agent) land in the repo folder; `.local/bin/*` is
   gitignored and only force-added scripts are tracked
-- Herdr was removed (2026-11-26); Rex replaced it
 - `README.md` holds the setup commands; `stow` is installed with Homebrew
