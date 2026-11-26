@@ -23,3 +23,5 @@ _darcs
 ^/AGENTS\.md
 ^/CLAUDE\.md
 ^/\.stow-local-ignore
+# Claude Code settings for this repo only, not for ~/.claude
+^/\.claude/settings\.local\.json
