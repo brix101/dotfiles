@@ -1,0 +1,25 @@
+# Files in ~/.dotfiles that `stow .` must not link into ~.
+# This file replaces Stow's built-in ignore list, so its defaults are repeated here.
+
+# Stow defaults
+RCS
+.+,v
+CVS
+\.\#.+
+\.cvsignore
+\.svn
+_darcs
+\.hg
+\.git
+\.gitignore
+\.gitmodules
+.+~
+\#.*\#
+^/README.*
+^/LICENSE.*
+^/COPYING
+
+# Repo docs: ~/CLAUDE.md would load into every project under ~
+^/AGENTS\.md
+^/CLAUDE\.md
+^/\.stow-local-ignore

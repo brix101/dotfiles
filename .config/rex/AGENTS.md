@@ -1,9 +1,9 @@
 # REX CONFIG
 
 Lua 5.1 config for the Rex multiplexer.
-Lives in `~/.dotfiles/.config/rex/` and is symlinked into `~/.config/rex/`
-(`init.lua`, `brix/`, `themes/`, `.luarc.json`, `AGENTS.md`; one symlink each, like the
-Ghostty config). `init.lua` only bootstraps; everything lives in `brix/`.
+Lives in `~/.dotfiles/.config/rex/`; `stow .` (run from `~/.dotfiles`) links each
+entry into `~/.config/rex/` one by one, because Rex keeps its own files there too.
+`init.lua` only bootstraps; everything lives in `brix/`.
 
 ## STRUCTURE
 
@@ -22,8 +22,8 @@ rex/
 └── .gitignore                # ssh_config, terminfo-hosts (written by `rex terminfo setup`)
 ```
 
-A new file inside `brix/` needs no new symlink. A new top-level file or folder
-does: `ln -s ../../.dotfiles/.config/rex/<name> ~/.config/rex/<name>`.
+A new file inside `brix/` needs no new link. After adding a top-level file or
+folder here, run `stow .` from `~/.dotfiles`.
 
 ## REFERENCE
 
