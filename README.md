@@ -33,3 +33,14 @@ done
 
 Run it again after adding a skill to `.agents/skills`; it reports "File exists"
 for the skills already linked and links the new ones.
+
+## Claude Code settings
+
+Claude Code rewrites `~/.claude/settings.json` itself, so it isn't stowed.
+`.claude/settings.base.json` holds the personal settings (model, theme, status
+line, plugins, Rex hook). On a new machine, copy it into place, then add any
+work-specific settings by hand:
+
+```sh
+cp ~/.dotfiles/.claude/settings.base.json ~/.claude/settings.json
+```
