@@ -14,11 +14,7 @@ set("n", "<down>", '<cmd>echo "Use j to move down!!"<CR>')
 set({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { desc = "Down", expr = true, silent = true })
 set({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { desc = "Up", expr = true, silent = true })
 
--- Move to window using the <ctrl> hjkl keys
-set("n", "<C-h>", "<C-w>h", { desc = "Go to Left Window", remap = true })
-set("n", "<C-j>", "<C-w>j", { desc = "Go to Lower Window", remap = true })
-set("n", "<C-k>", "<C-w>k", { desc = "Go to Upper Window", remap = true })
-set("n", "<C-l>", "<C-w>l", { desc = "Go to Right Window", remap = true })
+-- <C-h/j/k/l> window/pane navigation lives in plugins/smart-splits.lua
 
 -- Move Lines
 set("n", "<A-j>", "<cmd>execute 'move .+' . v:count1<cr>==", { desc = "Move Down" })
