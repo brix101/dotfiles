@@ -25,3 +25,5 @@ _darcs
 ^/\.stow-local-ignore
 # Claude Code settings for this repo only, not for ~/.claude
 ^/\.claude/settings\.local\.json
+# Reference copy for a new machine, not a live config
+^/\.claude/settings\.base\.json
