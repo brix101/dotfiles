@@ -1,28 +1,27 @@
 # dotfiles
 
-Clone to `~/.dotfiles`, then symlink each config into place.
+Managed with [GNU Stow](https://www.gnu.org/software/stow/): the repo mirrors
+`~`, and Stow links each file or folder into place.
 
-## Symlinks
+## Setup
 
 ```sh
-# Ghostty
-ln -s ../.dotfiles/.config/ghostty ~/.config/ghostty
-
-# Rex (see .config/rex/AGENTS.md)
-mkdir -p ~/.config/rex
-for n in init.lua brix themes .luarc.json AGENTS.md; do
-  ln -s "../../.dotfiles/.config/rex/$n" ~/.config/rex/$n
-done
-
-# Agent skills (agents that read ~/.agents/skills, such as Codex)
-ln -s .dotfiles/.agents ~/.agents
+brew install stow
+git clone git@github.com:brix101/dotfiles.git ~/.dotfiles
+cd ~/.dotfiles
+stow .
 ```
+
+`stow .` links everything except what `.stow-local-ignore` lists (the git
+files, `README.md`, `AGENTS.md` and `CLAUDE.md`). Preview with `stow -n -v .`.
+After adding a file to the repo, run `stow .` again. If a real file is already
+in the way, Stow stops and names it: move it into the repo, then run `stow .`.
 
 ## Claude Code skills
 
-Claude Code reads skills from `~/.claude/skills`, not `~/.agents`, so link each
-skill in `.agents/skills` there too. `rex` is skipped because `rex skill setup`
-installs its own copy in `~/.claude/skills/rex`.
+Stow links `~/.agents`, which agents such as Codex read. Claude Code reads
+skills from `~/.claude/skills` instead, so link each skill there too. `rex` is
+skipped because `rex skill setup` installs its own copy in `~/.claude/skills/rex`.
 
 ```sh
 mkdir -p ~/.claude/skills
