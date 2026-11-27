@@ -1,5 +1,5 @@
 #!/bin/bash
-# Compact status line: model | 5h | 7d | ctx | branch
+# Compact status line: model | 5h | 7d | ctx | repo/subdir | branch
 # Catppuccin Mocha foregrounds only; background stays the terminal's.
 input=$(cat)
 
@@ -13,6 +13,8 @@ SUBTEXT=$(fg a6adc8)
 OVERLAY=$(fg 6c7086)
 SAPPHIRE=$(fg 74c7ec)
 TEAL=$(fg 94e2d5)
+PEACH=$(fg fab387)
+FOLDER=$'\xef\x81\xbb'  # nf folder
 
 # Label in subtext, percentage colored green/yellow/red by usage.
 pct() {
@@ -66,6 +68,12 @@ if [ -n "$dir" ] && [ -d "$dir" ]; then
     icon=$'\xee\x82\xa0'  # nf branch
     [ "$gdir" != "$cdir" ] && icon=$'\xef\x90\x82'  # nf fork
 
+    # Repo segment, lualine-style: repo name (from the shared .git, so a worktree in
+    # .worktrees/<branch>/ still shows its repo) plus the path below the checkout root.
+    top=$("${g[@]}" rev-parse --show-toplevel 2>/dev/null)
+    repo=$(basename "$(dirname "$cdir")")
+    parts+=("${PEACH}${FOLDER} ${repo}${dir#"$top"}${RESET}")
+
     seg="${SAPPHIRE}${icon} ${branch}"
     if [ "$behind" -gt 0 ] || [ "$ahead" -gt 0 ]; then
       seg+=" "
@@ -78,6 +86,8 @@ if [ -n "$dir" ] && [ -d "$dir" ]; then
     [ "$unstaged" -gt 0 ] && seg+=" ${YELLOW}!${unstaged}"
     [ "$untracked" -gt 0 ] && seg+=" ${TEAL}?${untracked}"
     parts+=("${seg}${RESET}")
+  else
+    parts+=("${PEACH}${FOLDER} $(basename "$dir")${RESET}")  # not a repo: folder name only
   fi
 fi
 
