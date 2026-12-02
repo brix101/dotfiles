@@ -32,6 +32,7 @@ zinit snippet OMZP::sudo
 zinit snippet OMZP::aws
 zinit snippet OMZP::docker
 zinit snippet OMZP::nvm
+zinit snippet OMZP::rust
 zinit snippet OMZP::command-not-found
 
 # Load completions
@@ -83,6 +84,9 @@ eval "$(fzf --zsh)"
 export PATH=~/.local/bin:$PATH
 
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
+
+# Rust (rustup, cargo)
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
 # pnpm
 export PNPM_HOME="/Users/brixterporras/Library/pnpm"
