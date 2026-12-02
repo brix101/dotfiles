@@ -101,34 +101,34 @@ vim.api.nvim_create_autocmd("CursorMovedI", {
 })
 
 -- lsp progress via ui2 progress messages
-local lsp_progress_titles = {} ---@type table<string, string>
-
-vim.api.nvim_create_autocmd("LspProgress", {
-  group = vim.api.nvim_create_augroup("LspProgressEcho", { clear = true }),
-  callback = function(ev)
-    local client = vim.lsp.get_client_by_id(ev.data.client_id)
-    local value = ev.data.params.value
-    if not client or type(value) ~= "table" then
-      return
-    end
-
-    local key = ("%s:%s"):format(client.id, ev.data.params.token)
-    if value.kind == "begin" then
-      lsp_progress_titles[key] = value.title
-    end
-    local done = value.kind == "end"
-    local title = ("[%s] %s"):format(client.name, lsp_progress_titles[key] or "")
-    if done then
-      lsp_progress_titles[key] = nil
-    end
-
-    vim.api.nvim_echo({ { value.message or (done and "done" or "") } }, false, {
-      id = "lsp-progress-" .. key,
-      kind = "progress",
-      source = "vim.lsp",
-      title = title,
-      status = done and "success" or "running",
-      percent = value.percentage,
-    })
-  end,
-})
+-- local lsp_progress_titles = {} ---@type table<string, string>
+--
+-- vim.api.nvim_create_autocmd("LspProgress", {
+--   group = vim.api.nvim_create_augroup("LspProgressEcho", { clear = true }),
+--   callback = function(ev)
+--     local client = vim.lsp.get_client_by_id(ev.data.client_id)
+--     local value = ev.data.params.value
+--     if not client or type(value) ~= "table" then
+--       return
+--     end
+--
+--     local key = ("%s:%s"):format(client.id, ev.data.params.token)
+--     if value.kind == "begin" then
+--       lsp_progress_titles[key] = value.title
+--     end
+--     local done = value.kind == "end"
+--     local title = ("[%s] %s"):format(client.name, lsp_progress_titles[key] or "")
+--     if done then
+--       lsp_progress_titles[key] = nil
+--     end
+--
+--     vim.api.nvim_echo({ { value.message or (done and "done" or "") } }, false, {
+--       id = "lsp-progress-" .. key,
+--       kind = "progress",
+--       source = "vim.lsp",
+--       title = title,
+--       status = done and "success" or "running",
+--       percent = value.percentage,
+--     })
+--   end,
+-- })
