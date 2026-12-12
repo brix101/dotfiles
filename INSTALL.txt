@@ -1,0 +1,124 @@
+WHAT TO INSTALL FOR THESE DOTFILES (macOS)
+==========================================
+Built from what the configs reference: .zshrc, .config/nvim, .config/ghostty,
+.config/rex, .claude, .local/bin. Do the steps in order on a new machine.
+Status on this Mac (2026-12-12): everything is installed except the ones marked
+[MISSING].
+
+
+1. BASE
+-------
+  Xcode Command Line Tools   xcode-select --install   (git, make, clang/gcc)
+  Homebrew                   https://brew.sh
+  stow                       brew install stow        links the repo into ~
+  git                        brew install git         (optional, newer than Apple's)
+
+
+2. TERMINAL AND MULTIPLEXER
+---------------------------
+  Ghostty                    brew install --cask ghostty
+  JetBrains Mono             brew install --cask font-jetbrains-mono
+                             Ghostty ships a built-in copy, but the config asks for
+                             the Light/Bold/Italic faces by name, so install it.
+                             (not found in ~/Library/Fonts on this Mac)
+  Rex                        install the Rex app, then run `rex skill setup`
+
+
+3. SHELL (.zshrc)
+-----------------
+  zsh                        built into macOS
+  zinit                      clones itself on first shell start (nothing to do)
+    powerlevel10k, zsh-syntax-highlighting, zsh-completions,
+    zsh-autosuggestions, fzf-tab, OMZ snippets: zinit pulls these itself
+  fzf                        brew install fzf         used by `fzf --zsh` and fzf-tab
+  zoxide          [MISSING]  brew install zoxide      then uncomment in .zshrc:
+                             eval "$(zoxide init --cmd cd zsh)"
+                             (fzf-tab already has a zoxide preview set up)
+  libpq (psql)               brew install libpq       .zshrc adds its bin to PATH
+  pnpm                       brew install pnpm        (or the pnpm installer; .zshrc
+                                                      uses ~/Library/pnpm)
+  Vite+                      https://viteplus.dev     .zshrc sources ~/.vite-plus/env
+                                                      (the shell errors without it)
+  Laravel CLI                .zshrc sources ~/.config/laravel-cli/env.sh
+                                                      (the shell errors without it)
+  php + composer  [MISSING]  brew install php composer
+                             only if you actually use the Laravel CLI
+
+
+4. LANGUAGES AND THEIR TOOLCHAINS
+---------------------------------
+  Node.js                    brew install node     (latest; or nvm: brew install nvm)
+                             Mason needs npm to install most language servers
+                             (vtsls, eslint, tailwind, prettierd, markdownlint...)
+    nvm                      brew install nvm         .zshrc loads the OMZ nvm plugin
+    yarn                     npm i -g yarn            (markdown-preview build)
+
+  Go                         brew install go
+    gopls, goimports, gofumpt -> Mason installs them (needs `go` on PATH)
+
+  Rust                       curl https://sh.rustup.rs -sSf | sh   (rustup, NOT brew rust)
+                             .zshrc sources ~/.cargo/env; OMZ rust plugin gives completions
+    rust-analyzer            rustup component add rust-analyzer
+                             rustaceanvim runs it from the toolchain, not Mason
+    clippy, rustfmt          rustup component add clippy rustfmt
+                             (nvim runs clippy on save)
+    crates.nvim              Cargo.toml support, no install needed
+
+  Python                     python3 (macOS / brew install python)
+    uv                       curl -LsSf https://astral.sh/uv/install.sh | sh
+    pyright, ruff, black     -> Mason
+
+  C / C++                    Xcode CLT gives clang; clangd -> Mason (or brew install llvm)
+
+  Lua                        lua_ls, stylua -> Mason
+
+
+5. NEOVIM
+---------
+  neovim                     brew install neovim      (0.11+; config uses vim.lsp.config)
+  tree-sitter CLI            brew install tree-sitter-cli
+                             nvim-treesitter is on the `main` branch, which needs
+                             the CLI and a C compiler to build parsers
+  ripgrep                    brew install ripgrep     Snacks grep picker, todo-comments, grug-far
+  fd                         brew install fd          Snacks file picker
+  lazygit                    brew install lazygit     <leader>gg
+  A Nerd Font / icons        Ghostty renders Nerd Font icons built in; nothing extra
+
+  Installed by Mason on first start (needs node, go, python, unzip, curl):
+    LSP:        vtsls, eslint, html, cssls, jsonls, tailwindcss, graphql, astro,
+                svelte, vue_ls, gopls, pyright, ruff, clangd, lua_ls, bashls,
+                marksman, oxlint
+    Formatters: stylua, shfmt, prettier/prettierd, oxfmt, goimports, gofumpt,
+                black, sqlfluff, markdownlint-cli2, markdown-toc
+    Run :Mason and :checkhealth after the first launch to see anything that failed.
+
+  Obsidian plugin            expects your vaults in ~/vaults (keep PHI out of them)
+
+
+6. WORK / CLOUD TOOLS
+---------------------
+  AWS CLI v2                 brew install awscli      dsql-token, OMZ aws plugin
+  Docker Desktop             brew install --cask docker-desktop
+  GitHub CLI                 brew install gh
+  GitLab CLI                 brew install glab
+  jq                         brew install jq          Claude status line script
+
+
+7. CLAUDE CODE
+--------------
+  claude                     curl -fsSL https://claude.ai/install.sh | bash
+                             (lands in ~/.local/bin)
+  settings                   cp ~/.dotfiles/.claude/settings.base.json ~/.claude/settings.json
+  skills                     run the link loop in README.md
+  plugins (in settings)      clangd-lsp, vercel  -> Claude Code installs them
+
+
+ONE-SHOT BREW LINE (for a new machine)
+--------------------------------------
+  brew install stow git fzf zoxide ripgrep fd lazygit jq neovim tree-sitter-cli \
+    node nvm pnpm go libpq awscli gh glab
+  brew install --cask ghostty font-jetbrains-mono docker-desktop
+  curl https://sh.rustup.rs -sSf | sh && rustup component add rust-analyzer clippy rustfmt
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+
+Then: cd ~/.dotfiles && stow .   -> open nvim (lazy + Mason install the rest).

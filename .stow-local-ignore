@@ -27,3 +27,6 @@ _darcs
 ^/\.claude/settings\.local\.json
 # Reference copy for a new machine, not a live config
 ^/\.claude/settings\.base\.json
+# Install checklist for a new machine
+^/INSTALL\.txt
+^/install\.sh
