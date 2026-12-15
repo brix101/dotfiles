@@ -59,11 +59,14 @@ require("vim-pack").add({
       end, "Stop Debugging and Close")
       map("<leader>dr", dap.run_to_cursor, "Run to Cursor")
 
-      -- macOS may keep F11 for "Show Desktop", so each has a leader key too
       map({ "<F5>", "<leader>dc" }, dap.continue, "Continue")
       map({ "<F10>", "<leader>do" }, dap.step_over, "Step Over")
       map({ "<F11>", "<leader>di" }, dap.step_into, "Step Into")
       map({ "<F12>", "<leader>dO" }, dap.step_out, "Step Out")
+      -- To step many times: `<leader>d<space>`, then only `o`, `i`, `c`... until `<esc>`
+      map("<leader>d<space>", function()
+        require("which-key").show({ keys = "<leader>d", loop = true })
+      end, "Keep This Menu Open")
     end,
   },
   {
