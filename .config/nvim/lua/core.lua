@@ -77,21 +77,11 @@ require("vim-pack").add({
         timeout = 3000,
         style = "fancy",
       },
-      picker = {
-        enabled = true,
-        ui_select = true,
-        icons = {
-          kinds = vim.tbl_map(function(icon)
-            return icon .. " "
-          end, require("icons").symbol_kinds),
-        },
-      },
       rename = { enabled = true },
       toggle = { enabled = true },
       scratch = { enabled = true },
       scroll = { enabled = true },
       statuscolumn = { enabled = true },
-      words = { enabled = true },
     },
   },
 })
@@ -116,7 +106,6 @@ end
 Snacks.toggle.option("spell", { name = "Spelling" }):map("<leader>us")
 Snacks.toggle.diagnostics():map("<leader>ud")
 Snacks.toggle.treesitter():map("<leader>ut")
-Snacks.toggle.inlay_hints():map("<leader>uh")
 
 local map = vim.keymap.set
 
@@ -126,28 +115,12 @@ map("n", "<leader>S", function() Snacks.scratch.select() end, { desc = "Select S
 map("n", "<leader>n", function() Snacks.notifier.show_history() end, { desc = "Notification History" })
 map("n", "<leader>un", function() Snacks.notifier.hide() end, { desc = "Dismiss All Notifications" })
 map("n", "<leader>bd", function() Snacks.bufdelete() end, { desc = "Delete Buffer" })
--- find
-map("n", "<leader>fc", function() Snacks.picker.files({ cwd = vim.fn.stdpath("config") }) end, { desc = "Find Config File" })
-map("n", "<leader>ff", function() Snacks.picker.files() end, { desc = "Find Files" })
-map("n", "<leader>fp", function() Snacks.picker.projects({ dev = { vim.g.projects_dir, vim.g.personal_projects_dir } }) end, { desc = "Find Project" })
-map("n", "<leader>fr", function() Snacks.picker.recent({ filter={ cwd = true }}) end, { desc = "Recent" })
 -- git
-map("n", "<leader>gc", function() Snacks.picker.git_log() end, { desc = "Git Log" })
-map("n", "<leader>gs", function() Snacks.picker.git_status() end, { desc = "Git Status" })
 map({ "n", "v" }, "<leader>gB", function() Snacks.gitbrowse() end, { desc = "Git Browse" })
 map("n", "<leader>gb", function() Snacks.git.blame_line() end, { desc = "Git Blame Line" })
 map("n", "<leader>gf", function() Snacks.lazygit.log_file() end, { desc = "Lazygit Current File History" })
 map("n", "<leader>gg", function() Snacks.lazygit() end, { desc = "Lazygit" })
 map("n", "<leader>gl", function() Snacks.lazygit.log() end, { desc = "Lazygit Log (cwd)" })
--- Grep
-map("n", "<leader>sg", function() Snacks.picker.grep() end, { desc = "Grep" })
-map({ "n", "x" }, "<leader>sw", function() Snacks.picker.grep_word() end, { desc = "Visual selection or word" })
--- search
-map("n", '<leader>s"', function() Snacks.picker.registers() end, { desc = "Registers" })
-map("n", "<leader>s/", function() Snacks.picker.search_history() end, { desc = "Search History" })
+-- The only picker fzf-lua has no version of
 map("n", "<leader>si", function() Snacks.picker.icons() end, { desc = "Icons" })
-map("n", "<leader>sk", function() Snacks.picker.keymaps() end, { desc = "Keymaps" })
-map("n", "<leader>sM", function() Snacks.picker.man() end, { desc = "Man Pages" })
-map("n", "<leader>sm", function() Snacks.picker.marks() end, { desc = "Marks" })
-map("n", "<leader>su", function() Snacks.picker.undo() end, { desc = "Undotree" })
 -- stylua: ignore end

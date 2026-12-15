@@ -45,8 +45,8 @@ require("vim-pack").add({
       map("n", "]t", function() require("todo-comments").jump_next() end, { desc = "Next Todo Comment" })
       map("n", "[t", function() require("todo-comments").jump_prev() end, { desc = "Previous Todo Comment" })
       map("n", "<leader>xt", "<cmd>Trouble todo toggle<cr>", { desc = "Todo (Trouble)" })
-      map("n", "<leader>st", function() Snacks.picker.todo_comments() end, { desc = "Todo" })
-      map("n", "<leader>sT", function() Snacks.picker.todo_comments({ keywords = { "TODO", "FIX", "FIXME" } }) end, { desc = "Todo/Fix/Fixme" })
+      map("n", "<leader>st", function() require("todo-comments.fzf").todo() end, { desc = "Todo" })
+      map("n", "<leader>sT", function() require("todo-comments.fzf").todo({ keywords = { "TODO", "FIX", "FIXME" } }) end, { desc = "Todo/Fix/Fixme" })
       -- stylua: ignore end
     end,
   },

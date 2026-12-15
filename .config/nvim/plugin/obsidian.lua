@@ -36,7 +36,7 @@ require("vim-pack").add({
         return require("obsidian.builtin").title_id(title, path)
       end,
       picker = {
-        name = "snacks.picker",
+        name = "fzf-lua",
       },
       templates = {
         folder = "templates",

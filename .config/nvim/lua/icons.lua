@@ -26,36 +26,6 @@ M.git = {
   deleted_line = "",
 }
 
---- LSP symbol kinds.
-M.symbol_kinds = {
-  Array = "󰅪",
-  Class = "",
-  Color = "󰏘",
-  Constant = "󰏿",
-  Constructor = "",
-  Enum = "",
-  EnumMember = "",
-  Event = "",
-  Field = "󰜢",
-  File = "󰈙",
-  Folder = "󰉋",
-  Function = "󰆧",
-  Interface = "",
-  Keyword = "󰌋",
-  Method = "󰆧",
-  Module = "",
-  Operator = "󰆕",
-  Property = "󰜢",
-  Reference = "󰈇",
-  Snippet = "",
-  Struct = "",
-  Text = "",
-  TypeParameter = "",
-  Unit = "",
-  Value = "",
-  Variable = "󰀫",
-}
-
 --- LSP symbol kinds, in the completion menu and the symbol picker.
 M.symbol_kinds = {
   Class = "󱡠",
