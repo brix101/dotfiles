@@ -1,3 +1,7 @@
+-- Maria's versions:
+-- https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/plugin/flash.lua
+-- https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/plugin/grug-far.lua
+--
 -- Small plugins that need little or no configuration.
 local map = vim.keymap.set
 

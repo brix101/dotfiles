@@ -1,3 +1,5 @@
+-- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/plugin/miniai.lua
+--
 -- Labels for the mini.ai text objects, shown by which-key
 local text_objects = {
   [" "] = "whitespace",

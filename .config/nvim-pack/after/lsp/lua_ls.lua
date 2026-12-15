@@ -1,3 +1,5 @@
+-- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/lsp/lua_ls.lua
+
 ---@type vim.lsp.Config
 return {
   settings = {

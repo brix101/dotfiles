@@ -1,3 +1,5 @@
+-- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/plugin/conform.lua
+
 vim.api.nvim_create_user_command("ConformDisable", function(args)
   if args.bang then
     -- FormatDisable! will disable formatting just for this buffer

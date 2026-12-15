@@ -1,3 +1,5 @@
+-- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/init.lua
+--
 -- Neovim config built on the built-in plugin manager (`:help vim.pack`).
 -- Run it with: NVIM_APPNAME=nvim-pack nvim
 --
@@ -7,8 +9,9 @@
 -- after/lsp/*.lua      your settings for a language server
 vim.loader.enable()
 
--- Global variables
+-- Project folders, listed by the project picker (<leader>fp)
 vim.g.projects_dir = vim.env.HOME .. "/Code"
+vim.g.personal_projects_dir = vim.env.HOME .. "/Desktop/code"
 
 require("options")
 require("keymaps")

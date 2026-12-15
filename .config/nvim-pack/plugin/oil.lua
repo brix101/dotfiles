@@ -1,3 +1,5 @@
+-- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/plugin/minifiles.lua
+
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "oil",
   callback = function()

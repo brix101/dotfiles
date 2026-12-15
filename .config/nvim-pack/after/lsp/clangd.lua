@@ -1,3 +1,5 @@
+-- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/lsp/clangd.lua
+
 ---@type vim.lsp.Config
 return {
   root_markers = {

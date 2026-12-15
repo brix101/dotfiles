@@ -1,3 +1,5 @@
+-- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/lua/lsp.lua
+--
 -- Which servers run is set in lua/languages.lua, and their settings in after/lsp/<server>.lua.
 -- nvim-lspconfig only provides the defaults.
 require("vim-pack").add({ { src = "neovim/nvim-lspconfig", module = false } })
@@ -78,6 +80,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "<a-n>", function() Snacks.words.jump(vim.v.count1, true) end, "Next Reference", "textDocument/documentHighlight")
     map("n", "<a-p>", function() Snacks.words.jump(-vim.v.count1, true) end, "Prev Reference", "textDocument/documentHighlight")
     -- stylua: ignore end
+
+    if client:supports_method("textDocument/codeAction", event.buf) then
+      require("lightbulb").attach(event.buf)
+    end
   end,
 })
 

@@ -1,3 +1,8 @@
+-- Maria's versions:
+-- https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/plugin/markdown-preview.lua
+-- https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/plugin/nvim-ts-autotag.lua
+-- https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/plugin/schemastore.lua
+--
 -- Plugins that serve a single language. Servers, parsers, tools and formatters are in
 -- lua/languages.lua.
 local pack = require("vim-pack")

@@ -1,3 +1,5 @@
+-- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/plugin/treesitter.lua
+
 local pack = require("vim-pack")
 
 -- Parsers must match the plugin's queries, so update them together

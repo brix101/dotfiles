@@ -1,3 +1,5 @@
+-- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/plugin/gitsigns.lua
+
 local icons = require("icons")
 
 require("vim-pack").add({

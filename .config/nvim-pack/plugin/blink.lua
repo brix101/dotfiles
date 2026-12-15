@@ -1,3 +1,5 @@
+-- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/plugin/blink.lua
+
 require("vim-pack").add({
   { src = "rafamadriz/friendly-snippets", module = false },
   {

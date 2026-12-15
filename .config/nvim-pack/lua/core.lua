@@ -129,6 +129,7 @@ map("n", "<leader>bd", function() Snacks.bufdelete() end, { desc = "Delete Buffe
 -- find
 map("n", "<leader>fc", function() Snacks.picker.files({ cwd = vim.fn.stdpath("config") }) end, { desc = "Find Config File" })
 map("n", "<leader>ff", function() Snacks.picker.files() end, { desc = "Find Files" })
+map("n", "<leader>fp", function() Snacks.picker.projects({ dev = { vim.g.projects_dir, vim.g.personal_projects_dir } }) end, { desc = "Find Project" })
 map("n", "<leader>fr", function() Snacks.picker.recent({ filter={ cwd = true }}) end, { desc = "Recent" })
 -- git
 map("n", "<leader>gc", function() Snacks.picker.git_log() end, { desc = "Git Log" })

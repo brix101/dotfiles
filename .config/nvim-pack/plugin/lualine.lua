@@ -1,3 +1,5 @@
+-- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/lua/statusline.lua
+
 local icons = require("icons")
 
 --- Tasks the language servers are working on, oldest first.

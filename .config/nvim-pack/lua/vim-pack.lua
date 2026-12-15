@@ -1,3 +1,5 @@
+-- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/lua/vim-pack.lua
+
 local M = {}
 
 ---@class PackPlugin
