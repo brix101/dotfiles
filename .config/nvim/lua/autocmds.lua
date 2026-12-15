@@ -42,6 +42,24 @@ vim.api.nvim_create_autocmd("BufReadPost", {
   end,
 })
 
+-- Files that may hold secrets or patient data: keep no copy of their text on disk.
+-- Undo still works while the file is open.
+vim.api.nvim_create_autocmd({ "BufNewFile", "BufReadPre", "BufFilePost", "BufWritePre" }, {
+  group = vim.api.nvim_create_augroup("sensitive_files", { clear = true }),
+  desc = "No undo history or swap file for sensitive files",
+  -- stylua: ignore
+  pattern = {
+    ".env", ".env.*", "*.env", ".envrc",
+    "*.pem", "*.key", "*.p12", "*.pfx", "*.crt", "*.cer", "id_rsa*", "id_ed25519*",
+    "*.csv", "*.tsv", "*.sql", "*.log",
+    vim.env.HOME .. "/.aws/*", vim.env.HOME .. "/.ssh/*", vim.env.HOME .. "/Downloads/*",
+  },
+  callback = function(event)
+    vim.bo[event.buf].undofile = false
+    vim.bo[event.buf].swapfile = false
+  end,
+})
+
 -- wrap and check for spell in text filetypes
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("wrap_spell", { clear = true }),
