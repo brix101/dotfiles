@@ -76,6 +76,7 @@ opt.confirm = true -- Ask about unsaved changes instead of failing
 opt.undofile = true
 opt.undodir = vim.env.HOME .. "/.vim/undodir"
 opt.undolevels = 10000
+opt.shada = { "!", "'100", "<0", "s10", "h", "r/tmp/", "r/private/" } -- The default, but <0 keeps copied text off the disk
 opt.sessionoptions = { "buffers", "curdir", "tabpages", "winsize", "help", "globals", "skiprtp", "folds" }
 
 -- Timing, in milliseconds
