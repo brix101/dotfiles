@@ -41,7 +41,10 @@ require("vim-pack").add({
         if manual_only[vim.bo[buf].filetype] or vim.g.disable_autoformat or vim.b[buf].disable_autoformat then
           return nil
         end
-        return { timeout_ms = 2500, lsp_format = "fallback" }
+        -- Only a project's own formatter may reformat these on save, not their language server
+        local no_server_format = { dockerfile = true, yaml = true }
+        local filetype = vim.split(vim.bo[buf].filetype, ".", { plain = true })[1]
+        return { timeout_ms = 2500, lsp_format = no_server_format[filetype] and "never" or "fallback" }
       end,
       formatters_by_ft = require("languages").formatters_by_ft(),
       formatters = {

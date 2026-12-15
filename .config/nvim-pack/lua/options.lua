@@ -4,6 +4,15 @@ vim.g.maplocalleader = " "
 -- vim.g.have_nerd_font = true
 
 local icons = require("icons")
+
+-- The Docker Compose server only runs on this filetype
+vim.filetype.add({
+  pattern = {
+    [".*/docker%-compose[^/]*%.ya?ml"] = "yaml.docker-compose",
+    [".*/compose[^/]*%.ya?ml"] = "yaml.docker-compose",
+  },
+})
+
 local opt = vim.opt
 
 opt.autoindent = true -- copy indent from current line when starting new one

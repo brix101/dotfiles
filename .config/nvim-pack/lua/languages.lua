@@ -30,6 +30,8 @@ local languages = {
   },
   docker = {
     parsers = { "dockerfile" },
+    servers = { "dockerls", "docker_compose_language_service" },
+    tools = { "dockerfile-language-server", "docker-compose-language-service" },
   },
   git = {
     parsers = { "diff", "git_config", "git_rebase", "gitattributes", "gitcommit", "gitignore" },
@@ -108,16 +110,21 @@ local languages = {
     tools = { "css-lsp", "graphql-language-service-cli", "html-lsp", "tailwindcss-language-server" },
     formatters = { css = web_format, graphql = web_format, handlebars = web_format, html = web_format },
   },
+  yaml = {
+    parsers = { "yaml" },
+    servers = { "yamlls" },
+    tools = { "yaml-language-server" },
+    formatters = { yaml = web_format },
+  },
   zig = {
     parsers = { "zig" },
     servers = { "zls" },
     tools = { "zls" },
     formatters = { zig = { "zigfmt" } },
   },
-  -- No language server: highlighting, and formatting where listed
+  -- Highlighting only
   other = {
-    parsers = { "proto", "query", "regex", "toml", "vim", "vimdoc", "xml", "yaml" },
-    formatters = { yaml = web_format },
+    parsers = { "proto", "query", "regex", "toml", "vim", "vimdoc", "xml" },
   },
 }
 

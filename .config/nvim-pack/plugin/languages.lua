@@ -54,7 +54,7 @@ end)
 -- HTML, JSX, Vue, Svelte, Astro: close and rename tags
 pack.add({ { src = "windwp/nvim-ts-autotag" } })
 
--- JSON schemas (after/lsp/jsonls.lua)
+-- JSON and YAML schemas (after/lsp/jsonls.lua, after/lsp/yamlls.lua)
 pack.add({ { src = "b0o/SchemaStore.nvim", module = false } })
 
 -- Markdown
