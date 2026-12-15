@@ -22,6 +22,7 @@ require("vim-pack").add({
           { "il", group = "last" },
         },
         { "<leader>c", group = "code" },
+        { "<leader>d", group = "debug" },
         { "<leader>f", group = "find" },
         { "<leader>g", group = "git" },
         { "<leader>gh", group = "hunks" },

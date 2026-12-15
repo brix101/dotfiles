@@ -98,7 +98,7 @@ end
 
 set("n", "gx", actions.open_link, { desc = "Open Link" })
 
-set("n", "<leader>d", open_float, { desc = "Line Diagnostics" })
+set("n", "<leader>dd", open_float, { desc = "Line Diagnostics" })
 set("n", "<leader>cd", actions.copy_line_diagnostics_to_clipboard, { desc = "Copy Line Diagnostics" })
 set("n", "]d", diagnostic_goto(true), { desc = "Next Diagnostic" })
 set("n", "[d", diagnostic_goto(false), { desc = "Prev Diagnostic" })
@@ -112,5 +112,5 @@ set("v", "<", "<gv")
 set("v", ">", ">gv")
 
 set("n", "<leader>-", "<C-W>s", { desc = "Split Window Below", remap = true })
-set("n", "<leader>|", "<C-W>v", { desc = "Split Window Right", remap = true })
+set("n", "<leader>/", "<C-W>v", { desc = "Split Window Right", remap = true })
 set("n", "<leader>wd", "<C-W>c", { desc = "Delete Window", remap = true })

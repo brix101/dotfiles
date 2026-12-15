@@ -109,6 +109,14 @@ end)
 -- Rust. rust-analyzer comes from rustup (`rustup component add rust-analyzer`), not Mason,
 -- so it always matches the toolchain. rustaceanvim starts it, so it isn't in lua/languages.lua.
 vim.g.rustaceanvim = {
+  -- For `<leader>dt` (lua/debug-test.lua)
+  dap = {
+    adapter = function()
+      return require("debug-test").lldb_adapter()
+    end,
+    -- The default runs the test in a terminal, where this debugger times out
+    configuration = { name = "Rust", type = "lldb", request = "launch", stopOnEntry = false },
+  },
   server = {
     capabilities = require("blink.cmp").get_lsp_capabilities(),
     on_attach = function(_, buf)
