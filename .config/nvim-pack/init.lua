@@ -12,3 +12,6 @@ require("keymaps")
 require("autocmds")
 require("core")
 require("lsp")
+
+-- The new message and command-line UI (experimental): no more "Press ENTER" prompts
+require("vim._core.ui2").enable({})
