@@ -121,4 +121,4 @@ ONE-SHOT BREW LINE (for a new machine)
   curl https://sh.rustup.rs -sSf | sh && rustup component add rust-analyzer clippy rustfmt
   curl -LsSf https://astral.sh/uv/install.sh | sh
 
-Then: cd ~/.dotfiles && stow .   -> open nvim (lazy + Mason install the rest).
+Then: cd ~/.dotfiles && stow .   -> open nvim (vim.pack + Mason install the rest).

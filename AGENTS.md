@@ -10,7 +10,7 @@ steps live in `README.md`.
 .dotfiles/
 ├── .zshrc                  # Zsh (zinit, powerlevel10k, fzf); ~/.zshrc -> here
 ├── .config/
-│   ├── nvim/               # Neovim (lazy.nvim); ~/.config/nvim -> here
+│   ├── nvim/               # Neovim 0.13+ (vim.pack); ~/.config/nvim -> here
 │   ├── rex/                # Rex multiplexer (AGENTS.md); per-file links in ~/.config/rex
 │   ├── ghostty/            # Ghostty config + shaders/; ~/.config/ghostty -> here
 │   └── lazygit/            # ~/.config/lazygit -> here (empty)
@@ -27,11 +27,12 @@ steps live in `README.md`.
 | Task | Location |
 |------|----------|
 | Shell alias / PATH | `.zshrc` |
-| Neovim option / keymap / autocmd | `.config/nvim/lua/config/{options,keymaps,autocmds}.lua` |
-| Neovim plugin | `.config/nvim/lua/plugins/<name>.lua` (one spec per file) |
-| Neovim language support | `.config/nvim/lua/plugins/lang/<lang>.lua` |
-| Neovim optional plugins | `.config/nvim/lua/plugins/extras/` (copilot, sidekick) |
-| LSP servers, fidget, Mason | `.config/nvim/lua/plugins/lsp/init.lua`; LSP keys in `lsp/keymaps.lua` |
+| Neovim option / keymap / autocmd | `.config/nvim/lua/{options,keymaps,autocmds}.lua` |
+| Neovim theme, icons, snacks (and its keys) | `.config/nvim/lua/core.lua`; shared icons in `lua/icons.lua` |
+| Neovim plugin | `.config/nvim/plugin/<name>.lua`, through the helper in `lua/vim-pack.lua` |
+| Neovim language (server, parser, tools, formatter) | One entry in `.config/nvim/lua/languages.lua`; single-language plugins in `plugin/languages.lua` |
+| LSP keys / settings of one server | `.config/nvim/lua/lsp.lua` / `.config/nvim/after/lsp/<server>.lua` |
+| Neovim AI plugins (copilot, sidekick; off) | `.config/nvim/plugin/ai.lua` |
 | Rex keys, modes, actions | `.config/rex/brix/` (read `.config/rex/AGENTS.md` first) |
 | Rex app settings (font, theme, cursor, padding) | Rex Settings window (cmd+,), not files: `rex.set` only covers resume rules |
 | Ghostty | `.config/ghostty/config`; shaders in `.config/ghostty/shaders/` |
@@ -48,8 +49,10 @@ steps live in `README.md`.
 - A file at the repo root that must not land in `~` goes in
   `.stow-local-ignore`. That file replaces Stow's defaults, so keep the
   default block in it.
-- Neovim: `init.lua` only requires `config.lazy`; lazy.nvim imports
-  `plugins`, `plugins.lang` and `plugins.extras`. Each file returns a lazy spec.
+- Neovim: `init.lua` loads the modules in `lua/`; Neovim then sources every
+  `plugin/*.lua` itself. Plugins are managed by the built-in `vim.pack`: update with
+  `:packupdate`, remove with `:packdel`, and commit `nvim-pack-lock.json`. The old
+  lazy.nvim config is on the `nvim-lazy` branch.
   Format Lua with `stylua` (`.config/nvim/stylua.toml`).
 - Rex: `init.lua` only does `require("brix")`; prefix `ctrl+;`. After editing,
   run `rex config check && rex config reload`.
@@ -79,7 +82,7 @@ This machine is used for healthcare work with PHI.
 - Skills and docs that capture output (handoffs, diagrams, debugging traces)
   use synthetic or de-identified data, never real patient or customer records.
 - The Obsidian plugin pushes `~/vaults` to GitHub after each save
-  (`.config/nvim/lua/plugins/obsidian.lua`): keep PHI out of the vaults.
+  (`.config/nvim/plugin/obsidian.lua`): keep PHI out of the vaults.
 
 ## ANTI-PATTERNS
 
@@ -96,7 +99,7 @@ This machine is used for healthcare work with PHI.
 | Tool | Entry | Notes |
 |------|-------|-------|
 | Zsh | `.zshrc` | zinit plugins, powerlevel10k, fzf, `~/.local/bin` and pnpm on PATH |
-| Neovim | `.config/nvim/init.lua` | lazy.nvim, blink.cmp, Mason, fidget, Catppuccin Mocha |
+| Neovim | `.config/nvim/init.lua` | vim.pack, blink.cmp, Mason, snacks, Catppuccin Mocha |
 | Rex | `.config/rex/init.lua` -> `brix/` | Prefix `ctrl+;`, resize mode, ctrl+h/j/k/l pane focus, Catppuccin Macchiato theme |
 | Ghostty | `.config/ghostty/config` | JetBrains Mono Light, Catppuccin Mocha, cursor shaders |
 

@@ -215,7 +215,7 @@ has rex || warn "Install the Rex app, then run: rex skill setup"
 if grep -q '^# eval "$(zoxide init' "$HOME/.zshrc" 2>/dev/null; then
   warn "zoxide is off in .zshrc; to use it, uncomment: eval \"\$(zoxide init --cmd cd zsh)\""
 fi
-info "Open nvim once: lazy.nvim and Mason install plugins, LSPs and formatters."
+info "Open nvim once: vim.pack and Mason install plugins, LSPs and formatters."
 info "Then run :checkhealth and :Mason to check for failures."
 info "Run 'p10k configure' if ~/.p10k.zsh is missing."
 info "Restart your shell (exec zsh)."
