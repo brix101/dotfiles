@@ -22,11 +22,9 @@
 -- -- Sidekick -----------------------------------------------------------------------------
 -- require("vim-pack").add({ { src = "folke/sidekick.nvim" } })
 --
--- Snacks.toggle({
---   name = "Sidekick NES",
---   get = function() return require("sidekick.nes").enabled end,
---   set = function(state) require("sidekick.nes").enable(state) end,
--- }):map("<leader>uN")
+-- require("toggle")("<leader>uN", "Sidekick next edits", function()
+--   return require("sidekick.nes").enabled
+-- end, function(enabled) require("sidekick.nes").enable(enabled) end)
 --
 -- map("n", "<tab>", function()
 --   -- Jump to the next edit, or apply it; otherwise a normal tab

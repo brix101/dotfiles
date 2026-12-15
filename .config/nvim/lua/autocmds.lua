@@ -1,5 +1,20 @@
 -- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/4f21a12246c172f0ac462050c3257e33b43bbec3/.config/nvim/lua/autocmds.lua
 
+-- Files marked in filetype.lua
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("bigfile", { clear = true }),
+  desc = "Disable features in big files",
+  pattern = "bigfile",
+  callback = function(event)
+    vim.notify("Big file: treesitter and language servers are off")
+    vim.schedule(function()
+      if vim.api.nvim_buf_is_valid(event.buf) then
+        vim.bo[event.buf].syntax = vim.filetype.match({ buf = event.buf }) or ""
+      end
+    end)
+  end,
+})
+
 vim.api.nvim_create_autocmd("TextYankPost", {
   desc = "Highlight when yanking (copying) text",
   group = vim.api.nvim_create_augroup("highlight_yank", { clear = true }),

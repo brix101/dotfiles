@@ -110,6 +110,15 @@ require("vim-pack").add({
     end,
     after = map_text_objects,
   },
+  -- Closes a buffer but keeps its window
+  {
+    src = "nvim-mini/mini.bufremove",
+    after = function()
+      vim.keymap.set("n", "<leader>bd", function()
+        require("mini.bufremove").delete(0, false)
+      end, { desc = "Delete Buffer" })
+    end,
+  },
   {
     src = "nvim-mini/mini.pairs",
     opts = { modes = { insert = true, command = true, terminal = false } },

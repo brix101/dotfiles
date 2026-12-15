@@ -193,6 +193,7 @@ require("vim-pack").add({
       map("x", "<leader>sw", fzf.grep_visual, { desc = "Visual Selection" })
       map("n", '<leader>s"', fzf.registers, { desc = "Registers" })
       map("n", "<leader>s/", fzf.search_history, { desc = "Search History" })
+      map("n", "<leader>si", function() require("icon-picker").open() end, { desc = "Icons" })
       map("n", "<leader>sk", fzf.keymaps, { desc = "Keymaps" })
       map("n", "<leader>sM", fzf.manpages, { desc = "Man Pages" })
       map("n", "<leader>sm", fzf.marks, { desc = "Marks" })

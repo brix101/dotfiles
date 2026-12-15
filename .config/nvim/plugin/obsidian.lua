@@ -17,7 +17,7 @@ local function delete_note()
     vim.notify("Failed to trash " .. name .. ": " .. vim.trim(result.stderr or ""), vim.log.levels.ERROR)
     return
   end
-  Snacks.bufdelete({ force = true })
+  require("mini.bufremove").delete(0, true)
   vim.notify("Moved " .. name .. " to Trash")
 end
 

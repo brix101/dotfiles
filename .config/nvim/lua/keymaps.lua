@@ -35,6 +35,21 @@ set("n", "<Esc>", function()
   vim.cmd.nohlsearch()
 end, { desc = "Clear hlsearch" })
 
+local toggle = require("toggle")
+toggle("<leader>us", "spelling", function()
+  return vim.wo.spell
+end, function(enabled)
+  vim.wo.spell = enabled
+end)
+toggle("<leader>ud", "diagnostics", vim.diagnostic.is_enabled, vim.diagnostic.enable)
+toggle("<leader>ut", "treesitter highlighting", function()
+  return vim.treesitter.highlighter.active[vim.api.nvim_get_current_buf()] ~= nil
+end, function(enabled)
+  vim.treesitter[enabled and "start" or "stop"]()
+end)
+
+set("n", "<leader>n", "<cmd>messages<cr>", { desc = "Message History" })
+
 -- Separate from <Esc>, so leaving a mode or clearing a search keeps the extra cursors
 set("n", "<C-q>", function()
   vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)

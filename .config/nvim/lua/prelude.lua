@@ -29,7 +29,7 @@ local function copy_line_diagnostics_to_clipboard()
   local diagnostics = vim.diagnostic.get(bufnr, { lnum = line })
 
   if #diagnostics == 0 then
-    Snacks.notify.info("No diagnostics on the current line.")
+    vim.notify("No diagnostics on the current line.")
     return
   end
 
@@ -38,7 +38,7 @@ local function copy_line_diagnostics_to_clipboard()
   end, diagnostics)
 
   vim.fn.setreg("+", table.concat(messages, "\n"))
-  Snacks.notify.info("Diagnostics copied to clipboard.")
+  vim.notify("Diagnostics copied to clipboard.")
 end
 
 M.copy_line_diagnostics_to_clipboard = copy_line_diagnostics_to_clipboard

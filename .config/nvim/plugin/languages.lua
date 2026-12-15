@@ -86,7 +86,7 @@ pack.add({
     },
     after = function()
       local render = require("render-markdown")
-      Snacks.toggle({ name = "Render Markdown", get = render.get, set = render.set }):map("<leader>um")
+      require("toggle")("<leader>um", "rendered Markdown", render.get, render.set)
     end,
   },
 })

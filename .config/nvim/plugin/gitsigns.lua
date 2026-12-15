@@ -21,6 +21,7 @@ require("vim-pack").add({
         topdelete = { text = icons.git.deleted_line },
         changedelete = { text = icons.git.changed_line },
       },
+      preview_config = { border = "rounded" }, -- The blame and hunk windows
       on_attach = function(buffer)
         local gs = package.loaded.gitsigns
 
@@ -51,6 +52,7 @@ require("vim-pack").add({
         map("n", "<leader>ghu", gs.undo_stage_hunk, "Undo Stage Hunk")
         map("n", "<leader>ghR", gs.reset_buffer, "Reset Buffer")
         map("n", "<leader>ghp", gs.preview_hunk_inline, "Preview Hunk Inline")
+        map("n", "<leader>gb", function() gs.blame_line({ full = true }) end, "Git Blame Line")
         map("n", "<leader>ghb", function() gs.blame_line({ full = true }) end, "Blame Line")
         map("n", "<leader>ghB", function() gs.blame() end, "Blame Buffer")
         map("n", "<leader>ghd", gs.diffthis, "Diff This")
@@ -59,15 +61,11 @@ require("vim-pack").add({
       end,
     },
     after = function()
-      Snacks.toggle({
-        name = "Git Signs",
-        get = function()
-          return require("gitsigns.config").config.signcolumn
-        end,
-        set = function(state)
-          require("gitsigns").toggle_signs(state)
-        end,
-      }):map("<leader>uG")
+      require("toggle")("<leader>uG", "git signs", function()
+        return require("gitsigns.config").config.signcolumn
+      end, function(enabled)
+        require("gitsigns").toggle_signs(enabled)
+      end)
     end,
   },
 })

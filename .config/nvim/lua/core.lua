@@ -66,19 +66,9 @@ require("vim-pack").add({
     src = "folke/snacks.nvim",
     ---@type snacks.Config
     opts = {
-      bigfile = { enabled = true },
-      bufdelete = { enabled = true },
-      dim = { enabled = true },
       gitbrowse = { enabled = true },
-      indent = { enabled = true },
       input = { enabled = true },
-      notifier = {
-        enabled = true,
-        timeout = 3000,
-        style = "fancy",
-      },
       rename = { enabled = true },
-      toggle = { enabled = true },
       scratch = { enabled = true },
       scroll = { enabled = true },
       statuscolumn = { enabled = true },
@@ -93,34 +83,14 @@ _G.bt = function()
   Snacks.debug.backtrace()
 end
 
--- Drop notifications that are only noise
-local filtered_messages = { "No information available" }
-local notify = Snacks.notifier.notify
----@diagnostic disable-next-line: duplicate-set-field
-Snacks.notifier.notify = function(message, level, opts)
-  if not vim.tbl_contains(filtered_messages, message) then
-    return notify(message, level, opts)
-  end
-end
-
-Snacks.toggle.option("spell", { name = "Spelling" }):map("<leader>us")
-Snacks.toggle.diagnostics():map("<leader>ud")
-Snacks.toggle.treesitter():map("<leader>ut")
-
 local map = vim.keymap.set
 
 -- stylua: ignore start
 map("n", "<leader>.", function() Snacks.scratch() end, { desc = "Toggle Scratch Buffer" })
 map("n", "<leader>S", function() Snacks.scratch.select() end, { desc = "Select Scratch Buffer" })
-map("n", "<leader>n", function() Snacks.notifier.show_history() end, { desc = "Notification History" })
-map("n", "<leader>un", function() Snacks.notifier.hide() end, { desc = "Dismiss All Notifications" })
-map("n", "<leader>bd", function() Snacks.bufdelete() end, { desc = "Delete Buffer" })
 -- git
 map({ "n", "v" }, "<leader>gB", function() Snacks.gitbrowse() end, { desc = "Git Browse" })
-map("n", "<leader>gb", function() Snacks.git.blame_line() end, { desc = "Git Blame Line" })
 map("n", "<leader>gf", function() Snacks.lazygit.log_file() end, { desc = "Lazygit Current File History" })
 map("n", "<leader>gg", function() Snacks.lazygit() end, { desc = "Lazygit" })
 map("n", "<leader>gl", function() Snacks.lazygit.log() end, { desc = "Lazygit Log (cwd)" })
--- The only picker fzf-lua has no version of
-map("n", "<leader>si", function() Snacks.picker.icons() end, { desc = "Icons" })
 -- stylua: ignore end

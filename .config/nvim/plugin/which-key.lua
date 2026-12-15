@@ -27,7 +27,6 @@ require("vim-pack").add({
         { "<leader>gh", group = "hunks" },
         { "<leader>h", group = "harpoon", icon = { icon = icons.misc.harpoon .. " ", color = "green" } },
         { "<leader>o", group = "obsidian", icon = { icon = icons.misc.obsidian .. " ", color = "purple" } },
-        { "<leader>n", group = "notification" },
         { "<leader>q", group = "quit/session" },
         { "<leader>r", group = "rename", icon = { icon = icons.misc.rename .. " ", color = "green" } },
         { "<leader>s", group = "search" },

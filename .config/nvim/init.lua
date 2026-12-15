@@ -22,4 +22,18 @@ require("core")
 require("lsp")
 
 -- The new message and command-line UI (experimental): no more "Press ENTER" prompts
-require("vim._core.ui2").enable({})
+-- Notifications show in the corner and go away by themselves; <leader>n lists the past ones
+require("vim._core.ui2").enable({
+  msg = { targets = { default = "cmd", echomsg = "msg", echoerr = "msg" } },
+})
+vim.opt.messagesopt:append("timeout:4000")
+
+-- Drop notifications that are only noise
+local filtered_messages = { "No information available" }
+local notify = vim.notify
+---@diagnostic disable-next-line: duplicate-set-field
+vim.notify = function(message, level, opts)
+  if not vim.list_contains(filtered_messages, message) then
+    notify(message, level, opts)
+  end
+end
