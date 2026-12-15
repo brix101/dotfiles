@@ -79,8 +79,8 @@ Status on this Mac (2026-12-12): everything is installed except the ones marked
   tree-sitter CLI            brew install tree-sitter-cli
                              nvim-treesitter is on the `main` branch, which needs
                              the CLI and a C compiler to build parsers
-  ripgrep                    brew install ripgrep     Snacks grep picker, todo-comments, grug-far
-  fd                         brew install fd          Snacks file picker
+  ripgrep                    brew install ripgrep     fzf-lua grep, todo-comments, grug-far
+  fd                         brew install fd          fzf-lua file picker
   lazygit                    brew install lazygit     <leader>gg
   A Nerd Font / icons        Ghostty renders Nerd Font icons built in; nothing extra
 

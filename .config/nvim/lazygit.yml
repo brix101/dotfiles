@@ -1,0 +1,15 @@
+# Settings for lazygit inside Neovim (lua/lazygit.lua), on top of your own lazygit config.
+os:
+  editPreset: "nvim-remote" # Edit files in this Neovim, not a new one inside lazygit
+gui:
+  nerdFontsVersion: "3"
+  theme: # Catppuccin Mocha
+    activeBorderColor: ["#fab387", "bold"]
+    inactiveBorderColor: ["#89b4fa"]
+    searchingActiveBorderColor: ["#fab387", "bold"]
+    optionsTextColor: ["#89b4fa"]
+    selectedLineBgColor: ["#45475a"]
+    cherryPickedCommitBgColor: ["#f2cdcd"]
+    cherryPickedCommitFgColor: ["#89b4fa"]
+    unstagedChangesColor: ["#f38ba8"]
+    defaultFgColor: ["#cdd6f4"]

@@ -7,18 +7,6 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
-vim.api.nvim_create_autocmd("User", {
-  pattern = "OilActionsPost",
-  desc = "Tell language servers about files moved in oil",
-  callback = function(event)
-    for _, action in ipairs(event.data.actions) do
-      if action.type == "move" then
-        Snacks.rename.on_rename_file(action.src_url, action.dest_url)
-      end
-    end
-  end,
-})
-
 require("vim-pack").add({
   {
     src = "stevearc/oil.nvim",

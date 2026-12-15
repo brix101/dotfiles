@@ -1,4 +1,4 @@
--- Plugins the rest of the config relies on: the theme, the icons and the `Snacks` global.
+-- Plugins the rest of the config relies on: the theme and the icons.
 require("vim-pack").add({
   {
     src = "catppuccin/nvim",
@@ -25,7 +25,6 @@ require("vim-pack").add({
         mason = true,
         mini = true,
         noice = true,
-        snacks = true,
         treesitter = true,
         treesitter_context = true,
         which_key = true,
@@ -62,35 +61,4 @@ require("vim-pack").add({
       require("mini.icons").mock_nvim_web_devicons()
     end,
   },
-  {
-    src = "folke/snacks.nvim",
-    ---@type snacks.Config
-    opts = {
-      gitbrowse = { enabled = true },
-      input = { enabled = true },
-      rename = { enabled = true },
-      scratch = { enabled = true },
-      scroll = { enabled = true },
-      statuscolumn = { enabled = true },
-    },
-  },
 })
-
-_G.dd = function(...)
-  Snacks.debug.inspect(...)
-end
-_G.bt = function()
-  Snacks.debug.backtrace()
-end
-
-local map = vim.keymap.set
-
--- stylua: ignore start
-map("n", "<leader>.", function() Snacks.scratch() end, { desc = "Toggle Scratch Buffer" })
-map("n", "<leader>S", function() Snacks.scratch.select() end, { desc = "Select Scratch Buffer" })
--- git
-map({ "n", "v" }, "<leader>gB", function() Snacks.gitbrowse() end, { desc = "Git Browse" })
-map("n", "<leader>gf", function() Snacks.lazygit.log_file() end, { desc = "Lazygit Current File History" })
-map("n", "<leader>gg", function() Snacks.lazygit() end, { desc = "Lazygit" })
-map("n", "<leader>gl", function() Snacks.lazygit.log() end, { desc = "Lazygit Log (cwd)" })
--- stylua: ignore end

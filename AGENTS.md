@@ -28,7 +28,7 @@ steps live in `README.md`.
 |------|----------|
 | Shell alias / PATH | `.zshrc` |
 | Neovim option / keymap / autocmd / command | `.config/nvim/lua/{options,keymaps,autocmds,commands}.lua` |
-| Neovim theme, icons, snacks (and its keys) | `.config/nvim/lua/core.lua`; shared icons in `lua/icons.lua` |
+| Neovim theme, icons | `.config/nvim/lua/core.lua`; shared icons in `lua/icons.lua` |
 | Neovim pickers (fzf-lua) and their keys | `.config/nvim/plugin/fzf-lua.lua`; LSP ones in `lua/lsp.lua` |
 | Neovim plugin | `.config/nvim/plugin/<name>.lua`, through the helper in `lua/vim-pack.lua` |
 | Neovim language (server, parser, tools, formatter) | One entry in `.config/nvim/lua/languages.lua`; single-language plugins in `plugin/languages.lua` |
@@ -100,7 +100,7 @@ This machine is used for healthcare work with PHI.
 | Tool | Entry | Notes |
 |------|-------|-------|
 | Zsh | `.zshrc` | zinit plugins, powerlevel10k, fzf, `~/.local/bin` and pnpm on PATH |
-| Neovim | `.config/nvim/init.lua` | vim.pack, blink.cmp, Mason, fzf-lua, snacks, Catppuccin Mocha |
+| Neovim | `.config/nvim/init.lua` | vim.pack, blink.cmp, Mason, fzf-lua, Catppuccin Mocha |
 | Rex | `.config/rex/init.lua` -> `brix/` | Prefix `ctrl+;`, resize mode, ctrl+h/j/k/l pane focus, Catppuccin Macchiato theme |
 | Ghostty | `.config/ghostty/config` | JetBrains Mono Light, Catppuccin Mocha, cursor shaders |
 

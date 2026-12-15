@@ -114,9 +114,6 @@ local function on_attach(client, buf)
   end
 
   keymap("<leader>cl", "<cmd>checkhealth vim.lsp<cr>", "Lsp Info")
-  keymap("<leader>rf", function()
-    Snacks.rename.rename_file()
-  end, "Rename File")
 
   if client:supports_method("textDocument/definition", buf) then
     keymap("gd", function()

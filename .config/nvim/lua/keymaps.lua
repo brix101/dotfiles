@@ -35,6 +35,20 @@ set("n", "<Esc>", function()
   vim.cmd.nohlsearch()
 end, { desc = "Clear hlsearch" })
 
+-- stylua: ignore start
+set("n", "<leader>.", function() require("scratch").toggle() end, { desc = "Toggle Scratch Note" })
+set("n", "<leader>S", function() require("scratch").select() end, { desc = "Select Scratch Note" })
+set("n", "<leader>gg", function() require("lazygit").open() end, { desc = "Lazygit" })
+set("n", "<leader>gl", function() require("lazygit").open({ "log" }) end, { desc = "Lazygit Log (cwd)" })
+set("n", "<leader>gf", function() require("lazygit").file_log() end, { desc = "Lazygit Current File History" })
+-- stylua: ignore end
+
+-- Debugging: `:lua dd(value)` prints it, `:lua bt()` prints the call stack
+_G.dd = vim.print
+_G.bt = function()
+  vim.print(debug.traceback())
+end
+
 local toggle = require("toggle")
 toggle("<leader>us", "spelling", function()
   return vim.wo.spell
