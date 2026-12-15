@@ -1,8 +1,6 @@
 -- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/4f21a12246c172f0ac462050c3257e33b43bbec3/.config/nvim/lua/keymaps.lua
 
-local prelude = require("prelude")
-local copy_line_diagnostics_to_clipboard = prelude.copy_line_diagnostics_to_clipboard
-local open_link = prelude.open_link
+local actions = require("actions")
 
 local set = vim.keymap.set
 
@@ -90,10 +88,10 @@ local open_float = function()
   vim.diagnostic.open_float({ border = "rounded" })
 end
 
-set("n", "gx", open_link, { desc = "Open Link" })
+set("n", "gx", actions.open_link, { desc = "Open Link" })
 
 set("n", "<leader>d", open_float, { desc = "Line Diagnostics" })
-set("n", "<leader>cd", copy_line_diagnostics_to_clipboard, { desc = "Copy Line Diagnostics" })
+set("n", "<leader>cd", actions.copy_line_diagnostics_to_clipboard, { desc = "Copy Line Diagnostics" })
 set("n", "]d", diagnostic_goto(true), { desc = "Next Diagnostic" })
 set("n", "[d", diagnostic_goto(false), { desc = "Prev Diagnostic" })
 set("n", "]e", diagnostic_goto(true, "ERROR"), { desc = "Next Error" })

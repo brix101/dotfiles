@@ -1,6 +1,6 @@
 -- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/4f21a12246c172f0ac462050c3257e33b43bbec3/.config/nvim/plugin/highlighturl.lua
 --
--- Underlines links in every file. `gx` opens the one at the cursor (lua/prelude.lua).
+-- Underlines links in every file. `gx` opens the one at the cursor (lua/actions.lua).
 require("vim-pack").add({
   {
     src = "itchyny/vim-highlighturl",
