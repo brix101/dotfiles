@@ -43,48 +43,32 @@ end
 
 M.copy_line_diagnostics_to_clipboard = copy_line_diagnostics_to_clipboard
 
+--- Opens the link at the cursor in the browser: a Markdown link, a plain one, or the word itself.
 local function open_link()
-  local line = vim.fn.getline(".")
+  local line = vim.api.nvim_get_current_line()
   local col = vim.fn.col(".")
 
-  -- Pattern for markdown links: [text](url)
-  local md_link_pattern = "%[.-%]%((.-)%)"
-  -- Pattern for bare URLs (simplified, covers most cases)
-  local url_pattern = "https?://[%w-_%.%?%.:/%+=&]+"
-
-  -- Check if cursor is on a markdown link
-  local start_pos = 1
-  while true do
-    local md_start, md_end, url = line:find(md_link_pattern, start_pos)
-    if not md_start then
-      break
-    end
-
-    if col >= md_start and col <= md_end then
-      vim.fn.system("open " .. vim.fn.shellescape(url))
+  -- [text](url)
+  for first, url, last in line:gmatch("()%[[^%]]*%]%((%S-)%)()") do
+    if col >= first and col < last then
+      vim.ui.open(url)
       return
     end
-    start_pos = md_end + 1
   end
 
-  -- Check for URLs (including those in parentheses)
-  start_pos = 1
-  while true do
-    local url_start, url_end = line:find(url_pattern, start_pos)
-    if not url_start then
-      break
+  for first, url in line:gmatch("()(https?://[%w%-_.~:/?#@!$&'*+,;=%%()]+)") do
+    -- Leave out punctuation that belongs to the sentence, and a closing bracket around the link
+    url = url:gsub("[.,;:!?']+$", "")
+    while url:sub(-1) == ")" and select(2, url:gsub("%)", "")) > select(2, url:gsub("%(", "")) do
+      url = url:sub(1, -2):gsub("[.,;:!?']+$", "")
     end
-
-    if col >= url_start and col <= url_end then
-      local url = line:sub(url_start, url_end)
-      vim.fn.system("open " .. vim.fn.shellescape(url))
+    if col >= first and col < first + #url then
+      vim.ui.open(url)
       return
     end
-    start_pos = url_end + 1
   end
 
-  -- Fallback to original behavior using cWORD
-  vim.cmd("sil !open <cWORD>")
+  vim.ui.open(vim.fn.expand("<cWORD>"))
 end
 
 M.open_link = open_link
