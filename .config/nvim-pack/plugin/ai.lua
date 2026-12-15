@@ -1,0 +1,44 @@
+-- AI plugins, turned off. Uncomment a section to use it; both send code to outside services.
+--
+-- local map = vim.keymap.set
+--
+-- -- Copilot ------------------------------------------------------------------------------
+-- -- Also add to lua/languages.lua: tools = { "copilot-language-server" }, then :LspCopilotSignIn
+-- vim.lsp.enable("copilot")
+-- vim.lsp.inline_completion.enable()
+--
+-- map({ "i", "n" }, "<M-]>", function() vim.lsp.inline_completion.select({ count = 1 }) end, { desc = "Next Copilot Suggestion" })
+-- map({ "i", "n" }, "<M-[>", function() vim.lsp.inline_completion.select({ count = -1 }) end, { desc = "Prev Copilot Suggestion" })
+--
+-- -- To accept suggestions with <Tab>, add to `keymap` in plugin/blink.lua:
+-- --   ["<Tab>"] = {
+-- --     "snippet_forward",
+-- --     function() return require("sidekick").nes_jump_or_apply() end,
+-- --     function() return vim.lsp.inline_completion.get() end,
+-- --     "select_and_accept",
+-- --     "fallback",
+-- --   },
+--
+-- -- Sidekick -----------------------------------------------------------------------------
+-- require("vim-pack").add({ { src = "folke/sidekick.nvim" } })
+--
+-- Snacks.toggle({
+--   name = "Sidekick NES",
+--   get = function() return require("sidekick.nes").enabled end,
+--   set = function(state) require("sidekick.nes").enable(state) end,
+-- }):map("<leader>uN")
+--
+-- map("n", "<tab>", function()
+--   -- Jump to the next edit, or apply it; otherwise a normal tab
+--   if not require("sidekick").nes_jump_or_apply() then
+--     return "<Tab>"
+--   end
+-- end, { expr = true, desc = "Goto/Apply Next Edit" })
+-- map({ "n", "t", "i", "x" }, "<c-.>", function() require("sidekick.cli").focus() end, { desc = "Sidekick Focus" })
+-- map("n", "<leader>aa", function() require("sidekick.cli").toggle() end, { desc = "Sidekick Toggle CLI" })
+-- map("n", "<leader>as", function() require("sidekick.cli").select() end, { desc = "Select CLI" })
+-- map("n", "<leader>ad", function() require("sidekick.cli").close() end, { desc = "Detach a CLI Session" })
+-- map({ "n", "x" }, "<leader>at", function() require("sidekick.cli").send({ msg = "{this}" }) end, { desc = "Send This" })
+-- map("n", "<leader>af", function() require("sidekick.cli").send({ msg = "{file}" }) end, { desc = "Send File" })
+-- map("x", "<leader>av", function() require("sidekick.cli").send({ msg = "{selection}" }) end, { desc = "Send Visual Selection" })
+-- map({ "n", "x" }, "<leader>ap", function() require("sidekick.cli").prompt() end, { desc = "Sidekick Select Prompt" })

@@ -1,0 +1,14 @@
+-- Neovim config built on the built-in plugin manager (`:help vim.pack`).
+-- Run it with: NVIM_APPNAME=nvim-pack nvim
+--
+-- init.lua             core settings, then the plugins everything else relies on
+-- plugin/*.lua         one file per plugin, loaded by Neovim in alphabetical order
+-- lua/languages.lua    every language: servers, parsers, tools, formatters
+-- after/lsp/*.lua      your settings for a language server
+vim.loader.enable()
+
+require("options")
+require("keymaps")
+require("autocmds")
+require("core")
+require("lsp")

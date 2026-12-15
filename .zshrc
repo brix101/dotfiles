@@ -73,6 +73,7 @@ zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
 # Aliases
 alias ls='ls --color'
 alias vim='nvim'
+alias nvp='NVIM_APPNAME=nvim-pack nvim' # vim.pack config (.config/nvim-pack)
 alias c='clear'
 
 # Shell integrations
