@@ -30,11 +30,15 @@ set("v", "<A-j>", ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv", { desc 
 set("n", "<leader>ws", "<cmd>w<cr>", { silent = false, desc = "Save current buffer" })
 set("n", "<leader>qq", "<cmd>q<cr>", { silent = false, desc = "Quit all" })
 
--- Clear search and stop snippet on escape
+-- Clear search on escape
 set("n", "<Esc>", function()
   vim.cmd.nohlsearch()
+end, { desc = "Clear hlsearch" })
+
+-- Separate from <Esc>, so leaving a mode or clearing a search keeps the extra cursors
+set("n", "<C-q>", function()
   vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
-end, { desc = "Clear hlsearch and multicursors" })
+end, { desc = "Clear multicursors" })
 
 -- Insert Mode --
 set("i", "jj", "<esc>", { desc = "Exit insert mode (jj)" })
