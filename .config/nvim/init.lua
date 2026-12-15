@@ -18,6 +18,7 @@ require("options")
 require("keymaps")
 require("autocmds")
 require("commands")
+require("marks")
 require("core")
 require("lsp")
 

@@ -14,6 +14,14 @@ set("n", "<down>", '<cmd>echo "Use j to move down!!"<CR>')
 set({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { desc = "Down", expr = true, silent = true })
 set({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { desc = "Up", expr = true, silent = true })
 
+-- Keep the cursor centered
+set("n", "<C-d>", "<C-d>zz", { desc = "Scroll Down" })
+set("n", "<C-u>", "<C-u>zz", { desc = "Scroll Up" })
+set("n", "n", "nzzzv", { desc = "Next Result" })
+set("n", "N", "Nzzzv", { desc = "Previous Result" })
+
+set("n", "U", "<C-r>", { desc = "Redo" })
+
 -- <C-h/j/k/l> window/pane navigation lives in plugin/smart-splits.lua
 
 -- Move Lines

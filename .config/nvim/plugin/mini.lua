@@ -110,6 +110,8 @@ require("vim-pack").add({
     end,
     after = map_text_objects,
   },
+  -- Puts the arguments or items in brackets on separate lines, or back on one
+  { src = "nvim-mini/mini.splitjoin", opts = { mappings = { toggle = "<leader>cj" } } },
   -- Closes a buffer but keeps its window
   {
     src = "nvim-mini/mini.bufremove",

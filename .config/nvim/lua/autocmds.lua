@@ -83,37 +83,38 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- ide like highlight when stopping cursor
-vim.api.nvim_create_autocmd("CursorMoved", {
-  group = vim.api.nvim_create_augroup("LspReferenceHighlight", { clear = true }),
-  desc = "Highlight references under cursor",
-  callback = function()
-    -- Only run if the cursor is not in insert mode
-    if vim.fn.mode() ~= "i" then
-      local clients = vim.lsp.get_clients({ bufnr = 0 })
-      local supports_highlight = false
-      for _, client in ipairs(clients) do
-        if client.server_capabilities.documentHighlightProvider then
-          supports_highlight = true
-          break -- Found a supporting client, no need to check others
-        end
-      end
-
-      -- 3. Proceed only if an LSP is active AND supports the feature
-      if supports_highlight then
-        vim.lsp.buf.clear_references()
-        vim.lsp.buf.document_highlight()
-      end
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("close_with_q", { clear = true }),
+  desc = "Close with q",
+  pattern = { "git", "help", "man", "qf", "scratch" },
+  callback = function(event)
+    -- A help file you are writing is a normal file
+    if event.match ~= "help" or not vim.bo[event.buf].modifiable then
+      vim.keymap.set("n", "q", "<cmd>quit<cr>", { buf = event.buf, desc = "Close Window" })
     end
   end,
 })
 
--- ide like highlight when stopping cursor
-vim.api.nvim_create_autocmd("CursorMovedI", {
-  group = "LspReferenceHighlight",
-  desc = "Clear highlights when entering insert mode",
+-- Relative line numbers only in the active window, and not while typing text or a command
+local line_numbers = vim.api.nvim_create_augroup("toggle_line_numbers", { clear = true })
+vim.api.nvim_create_autocmd({ "BufEnter", "FocusGained", "InsertLeave", "CmdlineLeave", "WinEnter" }, {
+  group = line_numbers,
   callback = function()
-    vim.lsp.buf.clear_references()
+    if vim.wo.number and not vim.startswith(vim.api.nvim_get_mode().mode, "i") then
+      vim.wo.relativenumber = true
+    end
+  end,
+})
+vim.api.nvim_create_autocmd({ "BufLeave", "FocusLost", "InsertEnter", "CmdlineEnter", "WinLeave" }, {
+  group = line_numbers,
+  callback = function(event)
+    if vim.wo.number then
+      vim.wo.relativenumber = false
+    end
+    -- Otherwise the numbers only change after the first key of the command
+    if event.event == "CmdlineEnter" and not vim.list_contains({ "@", "-" }, vim.v.event.cmdtype) then
+      vim.cmd.redraw()
+    end
   end,
 })
 
