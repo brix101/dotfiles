@@ -7,6 +7,9 @@
 -- after/lsp/*.lua      your settings for a language server
 vim.loader.enable()
 
+-- Global variables
+vim.g.projects_dir = vim.env.HOME .. "/Code"
+
 require("options")
 require("keymaps")
 require("autocmds")
