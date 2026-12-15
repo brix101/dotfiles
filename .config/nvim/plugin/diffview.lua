@@ -84,6 +84,7 @@ require("vim-pack").add({
                 { "n", "?", actions.help({ "view", "diff3" }), { desc = "Open the help panel" } },
             },
             file_panel = {
+                { "n", "q", "<cmd>DiffviewClose<cr>", { desc = "Close Diffview" } },
                 { "n", "j",          actions.next_entry,                    { desc = "Bring the cursor to the next file entry" } },
                 { "n", "k",          actions.prev_entry,                    { desc = "Bring the cursor to the previous file entry" } },
                 { "n", "<cr>",       actions.select_entry,                  { desc = "Open the diff for the selected entry" } },
@@ -111,6 +112,7 @@ require("vim-pack").add({
                 { "n", "<leader>GD", actions.conflict_choose_all("none"),   { desc = "Delete the conflict region for the whole file" } },
             },
             file_history_panel = {
+                { "n", "q", "<cmd>DiffviewClose<cr>", { desc = "Close Diffview" } },
                 { "n", "!",         actions.options,                    { desc = "Open the option panel" } },
                 { "n", "<leader>d", actions.open_in_diffview,           { desc = "Open the entry under the cursor in a diffview" } },
                 { "n", "y",         actions.copy_hash,                  { desc = "Copy the commit hash of the entry under the cursor" } },
