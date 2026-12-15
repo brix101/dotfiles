@@ -40,7 +40,7 @@ set("n", "<leader>.", function() require("scratch").toggle() end, { desc = "Togg
 set("n", "<leader>S", function() require("scratch").select() end, { desc = "Select Scratch Note" })
 set("n", "<leader>gg", function() require("lazygit").open() end, { desc = "Lazygit" })
 set("n", "<leader>gl", function() require("lazygit").open({ "log" }) end, { desc = "Lazygit Log (cwd)" })
-set("n", "<leader>gf", function() require("lazygit").file_log() end, { desc = "Lazygit Current File History" })
+set("n", "<leader>gF", function() require("lazygit").file_log() end, { desc = "Lazygit Current File History" })
 -- stylua: ignore end
 
 -- Debugging: `:lua dd(value)` prints it, `:lua bt()` prints the call stack
