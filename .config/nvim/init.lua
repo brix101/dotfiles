@@ -17,6 +17,7 @@ vim.g.personal_projects_dir = vim.env.HOME .. "/Desktop/code"
 require("options")
 require("keymaps")
 require("autocmds")
+require("commands")
 require("core")
 require("lsp")
 
