@@ -1,4 +1,4 @@
--- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/lsp/jsonls.lua
+-- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/4f21a12246c172f0ac462050c3257e33b43bbec3/.config/nvim/lsp/jsonls.lua
 
 ---@type vim.lsp.Config
 return {

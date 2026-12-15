@@ -1,4 +1,6 @@
--- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/init.lua
+-- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/4f21a12246c172f0ac462050c3257e33b43bbec3/.config/nvim/init.lua
+-- The links are pinned to the commit this config was copied from. What Maria changed since:
+-- https://github.com/MariaSolOs/dotfiles/compare/4f21a12246c172f0ac462050c3257e33b43bbec3...main
 --
 -- Neovim config built on the built-in plugin manager (`:help vim.pack`).
 --

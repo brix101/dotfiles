@@ -1,4 +1,4 @@
--- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/lua/icons.lua
+-- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/4f21a12246c172f0ac462050c3257e33b43bbec3/.config/nvim/lua/icons.lua
 --
 -- Icons shared across the config. Icons for file types belong to mini.icons (lua/core.lua).
 local M = {}

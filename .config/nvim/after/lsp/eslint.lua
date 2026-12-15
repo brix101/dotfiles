@@ -1,4 +1,4 @@
--- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/lsp/eslint.lua
+-- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/4f21a12246c172f0ac462050c3257e33b43bbec3/.config/nvim/lsp/eslint.lua
 
 ---@type vim.lsp.Config
 return {

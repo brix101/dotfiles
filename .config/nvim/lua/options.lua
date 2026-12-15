@@ -1,4 +1,4 @@
--- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/lua/settings.lua
+-- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/4f21a12246c172f0ac462050c3257e33b43bbec3/.config/nvim/lua/settings.lua
 --
 -- This file is automatically loaded by plugins.core
 vim.g.mapleader = " "

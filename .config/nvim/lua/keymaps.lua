@@ -1,4 +1,4 @@
--- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/lua/keymaps.lua
+-- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/4f21a12246c172f0ac462050c3257e33b43bbec3/.config/nvim/lua/keymaps.lua
 
 local prelude = require("prelude")
 local copy_line_diagnostics_to_clipboard = prelude.copy_line_diagnostics_to_clipboard

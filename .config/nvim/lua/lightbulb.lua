@@ -1,4 +1,4 @@
--- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/lua/lightbulb.lua
+-- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/4f21a12246c172f0ac462050c3257e33b43bbec3/.config/nvim/lua/lightbulb.lua
 --
 -- Shows a lightbulb at the end of the cursor's line when a code action (<leader>ca) is
 -- available there. Asks every server at once, so one with no actions can't hide another's.

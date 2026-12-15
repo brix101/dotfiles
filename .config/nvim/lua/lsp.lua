@@ -1,4 +1,4 @@
--- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/lua/lsp.lua
+-- Maria's version: https://github.com/MariaSolOs/dotfiles/blob/4f21a12246c172f0ac462050c3257e33b43bbec3/.config/nvim/lua/lsp.lua
 --
 -- Which servers run is set in lua/languages.lua, and their settings in after/lsp/<server>.lua.
 -- nvim-lspconfig only provides the defaults.

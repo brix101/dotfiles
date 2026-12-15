@@ -1,7 +1,7 @@
 -- Maria's versions:
--- https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/plugin/markdown-preview.lua
--- https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/plugin/nvim-ts-autotag.lua
--- https://github.com/MariaSolOs/dotfiles/blob/main/.config/nvim/plugin/schemastore.lua
+-- https://github.com/MariaSolOs/dotfiles/blob/4f21a12246c172f0ac462050c3257e33b43bbec3/.config/nvim/plugin/markdown-preview.lua
+-- https://github.com/MariaSolOs/dotfiles/blob/4f21a12246c172f0ac462050c3257e33b43bbec3/.config/nvim/plugin/nvim-ts-autotag.lua
+-- https://github.com/MariaSolOs/dotfiles/blob/4f21a12246c172f0ac462050c3257e33b43bbec3/.config/nvim/plugin/schemastore.lua
 --
 -- Plugins that serve a single language. Servers, parsers, tools and formatters are in
 -- lua/languages.lua.
