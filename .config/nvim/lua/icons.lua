@@ -60,6 +60,7 @@ M.misc = {
   dot = "●",
   harpoon = "󱡅",
   obsidian = "󰍪",
+  done = "✔",
   progress = "󱥸",
   rename = "󰁕",
   bug = "",

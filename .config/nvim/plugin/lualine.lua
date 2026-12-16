@@ -2,51 +2,6 @@
 
 local icons = require("icons")
 
---- Tasks the language servers are working on, oldest first.
----@type { client_id: integer, token: string|integer, text: string }[]
-local lsp_tasks = {}
-
-vim.api.nvim_create_autocmd("LspProgress", {
-  group = vim.api.nvim_create_augroup("lualine_lsp_progress", { clear = true }),
-  pattern = { "begin", "end" },
-  desc = "Track LSP progress for the statusline",
-  callback = function(event)
-    local client_id, params = event.data.client_id, event.data.params
-
-    if params.value.kind == "begin" then
-      local client = vim.lsp.get_client_by_id(client_id)
-      if client then
-        table.insert(lsp_tasks, {
-          client_id = client_id,
-          token = params.token,
-          text = ("%s %s  %s..."):format(icons.misc.progress, client.name, params.value.title),
-        })
-      end
-    else
-      lsp_tasks = vim.tbl_filter(function(task)
-        return task.client_id ~= client_id or task.token ~= params.token
-      end, lsp_tasks)
-    end
-    require("lualine").refresh()
-  end,
-})
-
---- The latest LSP task still running.
----@return string
-local function lsp_progress_component()
-  -- Drop tasks of servers that stopped without finishing them
-  lsp_tasks = vim.tbl_filter(function(task)
-    return vim.lsp.get_client_by_id(task.client_id) ~= nil
-  end, lsp_tasks)
-
-  local task = lsp_tasks[#lsp_tasks]
-  -- Avoid noisy messages while typing
-  if not task or vim.startswith(vim.api.nvim_get_mode().mode, "i") then
-    return ""
-  end
-  return (task.text:gsub("%%", "%%%%")) -- "%" is special in a statusline
-end
-
 require("vim-pack").add({
   {
     src = "nvim-lualine/lualine.nvim",
@@ -155,7 +110,7 @@ require("vim-pack").add({
           lualine_c = {
             { "filename", path = 1 },
           },
-          lualine_x = { lsp_progress_component },
+          lualine_x = {},
           lualine_y = {
             { "filetype" },
           },

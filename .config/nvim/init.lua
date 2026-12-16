@@ -21,13 +21,15 @@ require("commands")
 require("marks")
 require("core")
 require("lsp")
+require("lsp-progress")
 
 -- The new message and command-line UI (experimental): no more "Press ENTER" prompts
 -- Notifications show in the corner and go away by themselves; <leader>n lists the past ones
 require("vim._core.ui2").enable({
-  msg = { targets = { default = "cmd", echomsg = "msg", echoerr = "msg" } },
+  msg = { targets = { default = "cmd", echomsg = "msg", echoerr = "msg", progress = "cmd" } },
 })
 vim.opt.messagesopt:append("timeout:4000")
+require("message-window")
 
 -- Drop notifications that are only noise
 local filtered_messages = { "No information available" }
