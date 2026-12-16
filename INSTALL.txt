@@ -28,8 +28,9 @@ Status on this Mac (2026-12-12): everything is installed except the ones marked
 -----------------
   zsh                        built into macOS
   zinit                      clones itself on first shell start (nothing to do)
-    powerlevel10k, zsh-syntax-highlighting, zsh-completions,
+    zsh-syntax-highlighting, zsh-completions,
     zsh-autosuggestions, fzf-tab, OMZ snippets: zinit pulls these itself
+  starship                   brew install starship    the prompt (.config/starship.toml)
   fzf                        brew install fzf         used by `fzf --zsh` and fzf-tab
   zoxide          [MISSING]  brew install zoxide      then uncomment in .zshrc:
                              eval "$(zoxide init --cmd cd zsh)"
@@ -47,11 +48,13 @@ Status on this Mac (2026-12-12): everything is installed except the ones marked
 
 4. LANGUAGES AND THEIR TOOLCHAINS
 ---------------------------------
-  Node.js                    brew install node     (latest; or nvm: brew install nvm)
+  Node.js                    brew install node     (until Vite+ is installed, which then
+                                                   manages versions: vp env --help)
                              Mason needs npm to install most language servers
                              (vtsls, eslint, tailwind, prettierd, markdownlint...)
-    nvm                      brew install nvm         .zshrc loads the OMZ nvm plugin
-    yarn                     npm i -g yarn            (markdown-preview build)
+    yarn                     vp install -g yarn       (markdown-preview build)
+    global packages          vp install -g eas-cli aws-cdk @aws-amplify/cli
+                             (needs Vite+; more in AGENTS.md)
 
   Go                         brew install go
     gopls, goimports, gofumpt -> Mason installs them (needs `go` on PATH)
@@ -115,8 +118,8 @@ Status on this Mac (2026-12-12): everything is installed except the ones marked
 
 ONE-SHOT BREW LINE (for a new machine)
 --------------------------------------
-  brew install stow git fzf zoxide ripgrep fd lazygit jq neovim tree-sitter-cli \
-    node nvm pnpm go libpq awscli gh glab
+  brew install stow git starship fzf zoxide ripgrep fd lazygit jq neovim tree-sitter-cli \
+    node pnpm go libpq awscli gh glab
   brew install --cask ghostty font-jetbrains-mono docker-desktop
   curl https://sh.rustup.rs -sSf | sh && rustup component add rust-analyzer clippy rustfmt
   curl -LsSf https://astral.sh/uv/install.sh | sh

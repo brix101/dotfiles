@@ -29,9 +29,9 @@ for arg in "$@"; do
 done
 
 BREW_FORMULAE=(
-  stow git fzf zoxide ripgrep fd lazygit jq
+  stow git starship fzf zoxide ripgrep fd lazygit jq
   neovim tree-sitter-cli
-  node nvm pnpm go libpq
+  node pnpm go libpq
   awscli gh glab
 )
 BREW_CASKS=(ghostty font-jetbrains-mono docker-desktop)
@@ -102,7 +102,6 @@ if has brew; then
       tree-sitter-cli) bin=tree-sitter ;;
       node) bin=node ;;
       libpq) bin=psql ;;
-      nvm) bin="" ;;
       *) bin="$f" ;;
     esac
     if grep -qx "$f" <<<"$installed_formulae"; then
@@ -217,5 +216,4 @@ if grep -q '^# eval "$(zoxide init' "$HOME/.zshrc" 2>/dev/null; then
 fi
 info "Open nvim once: vim.pack and Mason install plugins, LSPs and formatters."
 info "Then run :checkhealth and :Mason to check for failures."
-info "Run 'p10k configure' if ~/.p10k.zsh is missing."
 info "Restart your shell (exec zsh)."

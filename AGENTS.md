@@ -8,7 +8,7 @@ steps live in `README.md`.
 
 ```
 .dotfiles/
-├── .zshrc                  # Zsh (zinit, powerlevel10k, fzf); ~/.zshrc -> here
+├── .zshrc                  # Zsh (zinit, Starship, fzf); ~/.zshrc -> here
 ├── .config/
 │   ├── nvim/               # Neovim 0.13+ (vim.pack); ~/.config/nvim -> here
 │   ├── rex/                # Rex multiplexer (AGENTS.md); per-file links in ~/.config/rex
@@ -27,6 +27,8 @@ steps live in `README.md`.
 | Task | Location |
 |------|----------|
 | Shell alias / PATH | `.zshrc` |
+| Shell prompt (Starship) | `.config/starship.toml` |
+| Node versions, global npm packages | Vite+, see "Node and global packages" below |
 | Neovim option / keymap / autocmd / command | `.config/nvim/lua/{options,keymaps,autocmds,commands}.lua` |
 | Neovim theme, icons | `.config/nvim/lua/core.lua`; shared icons in `lua/icons.lua` |
 | Neovim pickers (fzf-lua) and their keys | `.config/nvim/plugin/fzf-lua.lua`; LSP ones in `lua/lsp.lua` |
@@ -60,6 +62,30 @@ steps live in `README.md`.
 - Commits: one area per commit, prefixed with the area (`nvim:`, `rex:`,
   `ghostty:`, `agents:`). Stage files by name; `.zshrc` often holds
   installer-added lines that are not meant to be committed.
+
+## NODE AND GLOBAL PACKAGES (VITE+)
+
+Vite+ (`vp`) manages Node and npm. `nvm` was removed on purpose: both put their
+own `node` on PATH, and nvm added about a second to every new shell. Don't add it back.
+
+| Task | Command |
+|------|---------|
+| Install a global package | `vp install -g <package>` (or `<package>@<version>`) |
+| List / check for updates | `vp list -g` / `vp outdated -g` |
+| Update / remove | `vp update -g <package>` / `vp remove -g <package>` |
+| Which Node is used here, and why | `vp env current` |
+| Node version for this shell only | `vp env use 22`, undo with `vp env use --unset` |
+| Default Node version | `vp env default <version>` |
+
+- Don't use `npm i -g`: those packages belong to one Node version and go missing
+  after switching to another.
+- If a project's CI pins a CLI version, install that version, not the latest.
+- Vite+ picks a project's Node from `.node-version`, then `devEngines.runtime` and
+  `engines.node` in `package.json`, then `.nvmrc`. When `.nvmrc` loses to a wider
+  `engines.node` range, run `vp env use <version>`. `vp env pin` writes to the
+  project, so don't run it in shared repos without asking.
+- Installed globally: `eas-cli`, `aws-cdk`, `@aws-amplify/cli`. Language servers come
+  from Mason, not from here.
 
 ## AGENT SKILLS
 
@@ -99,7 +125,7 @@ This machine is used for healthcare work with PHI.
 
 | Tool | Entry | Notes |
 |------|-------|-------|
-| Zsh | `.zshrc` | zinit plugins, powerlevel10k, fzf, `~/.local/bin` and pnpm on PATH |
+| Zsh | `.zshrc` | zinit plugins, Starship, fzf, `~/.local/bin` and pnpm on PATH |
 | Neovim | `.config/nvim/init.lua` | vim.pack, blink.cmp, Mason, fzf-lua, Catppuccin Mocha |
 | Rex | `.config/rex/init.lua` -> `brix/` | Prefix `ctrl+;`, resize mode, ctrl+h/j/k/l pane focus, Catppuccin Macchiato theme |
 | Ghostty | `.config/ghostty/config` | JetBrains Mono Light, Catppuccin Mocha, cursor shaders |
