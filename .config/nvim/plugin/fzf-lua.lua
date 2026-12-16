@@ -32,11 +32,11 @@ vim.ui.select = function(items, opts, on_choice)
   end
 end
 
---- Lists the projects in the folders set in init.lua, and the dotfiles. Choosing one moves there and restores its
+--- Lists the projects in the folders set in init.lua. Choosing one moves there and restores its
 --- session, or opens the file picker when it has none.
 local function pick_project()
   local markers = { ".git", "package.json", "Makefile", "build.zig", "Cargo.toml", "go.mod" }
-  local projects = { "~/.dotfiles" }
+  local projects = {}
   for _, root in ipairs({ vim.g.projects_dir, vim.g.personal_projects_dir }) do
     for name, kind in vim.fs.dir(root) do
       local path = vim.fs.joinpath(root, name)
