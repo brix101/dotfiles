@@ -1,0 +1,68 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+# A minimal prompt in the style of Pure: the folder and git on the first line, the cursor on the
+# second. Old prompts shrink to the cursor (.zshrc).
+
+format = """
+$directory$git_branch$git_commit$git_status$fill$cmd_duration$python$username$hostname
+$character"""
+add_newline = false
+command_timeout = 1000 # For git in big repos, in milliseconds
+
+[character]
+success_symbol = "[❯](purple)"
+error_symbol = "[❯](red)"
+
+[directory]
+format = "[$path]($style)[$read_only]($read_only_style) "
+style = "blue"
+truncation_length = 0 # Show the whole path
+truncate_to_repo = false
+
+[git_branch]
+format = "[$branch]($style)"
+style = "242"
+only_attached = true
+
+[git_commit] # When no branch is checked out
+format = "[@$hash]($style)"
+style = "242"
+tag_disabled = true
+
+[git_status]
+# One * for any change. Each kind is an invisible character, so it counts but doesn't show.
+format = "([*$conflicted$untracked$modified$staged$renamed$deleted$typechanged](242))( [$ahead_behind](cyan))"
+conflicted = "\u200b"
+untracked = "\u200b"
+modified = "\u200b"
+staged = "\u200b"
+renamed = "\u200b"
+deleted = "\u200b"
+typechanged = "\u200b"
+stashed = ""
+ahead = "⇡"
+behind = "⇣"
+diverged = "⇣⇡"
+
+[fill]
+symbol = " "
+
+[cmd_duration]
+min_time = 5000
+format = "[$duration]($style) "
+style = "yellow"
+
+[python] # Only the active virtual environment
+format = "[$virtualenv]($style) "
+style = "242"
+detect_extensions = []
+detect_files = []
+detect_folders = []
+
+[username] # Only over SSH or as root
+format = "[$user]($style)"
+style_user = "242"
+style_root = "white"
+
+[hostname] # Only over SSH
+format = "[@$hostname](242)"
