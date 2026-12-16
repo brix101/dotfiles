@@ -100,6 +100,24 @@ local function jump_reference(count, wrap)
   end)
 end
 
+vim.keymap.set("n", "<leader>cl", "<cmd>checkhealth vim.lsp<cr>", { desc = "Lsp Info" })
+
+-- The leader keys on_attach sets only exist in files with a server. Elsewhere Neovim would read them as
+-- normal commands (<leader>ca, then w, deletes a word), so they show a message instead.
+for lhs, desc in pairs({
+  ["<leader>ca"] = "Code Action",
+  ["<leader>co"] = "Organize Imports",
+  ["<leader>cc"] = "Run Codelens",
+  ["<leader>cC"] = "Display Codelens",
+  ["<leader>cx"] = "Fix All ESLint Errors",
+  ["<leader>rn"] = "Rename",
+}) do
+  vim.keymap.set({ "n", "x" }, lhs, function()
+    local has_server = #vim.lsp.get_clients({ bufnr = 0 }) > 0
+    vim.notify(desc .. (has_server and ": not supported by this language server" or ": no language server here"))
+  end, { desc = desc })
+end
+
 --- Sets up the keys and automatic features a server supports in a buffer. Can run again for the
 --- same buffer, when a server adds a feature later.
 ---@param client vim.lsp.Client
@@ -112,8 +130,6 @@ local function on_attach(client, buf)
   local function keymap(lhs, rhs, desc, mode)
     vim.keymap.set(mode or "n", lhs, rhs, { buf = buf, desc = desc })
   end
-
-  keymap("<leader>cl", "<cmd>checkhealth vim.lsp<cr>", "Lsp Info")
 
   if client:supports_method("textDocument/definition", buf) then
     keymap("gd", function()
