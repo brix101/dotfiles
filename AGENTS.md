@@ -54,8 +54,7 @@ steps live in `README.md`.
   default block in it.
 - Neovim: `init.lua` loads the modules in `lua/`; Neovim then sources every
   `plugin/*.lua` itself. Plugins are managed by the built-in `vim.pack`: update with
-  `:packupdate`, remove with `:packdel`, and commit `nvim-pack-lock.json`. The old
-  lazy.nvim config is on the `nvim-lazy` branch.
+  `:packupdate`, remove with `:packdel`, and commit `nvim-pack-lock.json`.
   Format Lua with `stylua` (`.config/nvim/stylua.toml`).
 - Rex: `init.lua` only does `require("brix")`; prefix `ctrl+;`. After editing,
   run `rex config check && rex config reload`.
